@@ -11,7 +11,7 @@ os.environ.setdefault("SESSION_SECRET", "egor_davydov_test_secret")
 os.environ.setdefault("SUMMARY_STRATEGY", "grouped")
 os.environ.setdefault("NOTIFICATION_MODE", "sync")
 
-from support.db import SessionLocal, engine
+from support.db import SessionLocal, engine, ensure_schema
 from support.main import app
 from support.models import Base, Category, Ticket, User
 from support.security import hash_password
@@ -19,6 +19,7 @@ from support.security import hash_password
 
 @pytest.fixture()
 def client():
+    ensure_schema()
     Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
     now = datetime.now(timezone.utc)

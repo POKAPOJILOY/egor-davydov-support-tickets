@@ -9,7 +9,7 @@ from pathlib import Path
 from sqlalchemy import func, select, text
 
 from .config import get_settings
-from .db import SessionLocal, engine, initialize_database
+from .db import SessionLocal, engine, ensure_schema, initialize_database
 from .models import Base, Category, Comment, Ticket, User
 from .security import hash_password
 
@@ -61,6 +61,7 @@ def copy_rows(connection, table: str, columns: list[str], rows) -> None:
 def seed(dataset: str, reset: bool) -> dict:
     if dataset not in SIZES:
         raise ValueError(f"Unknown dataset {dataset}")
+    ensure_schema()
     if reset:
         Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
@@ -145,6 +146,7 @@ def seed(dataset: str, reset: bool) -> dict:
         database_version = db.scalar(text("SHOW server_version"))
     result = {
         "prefix": PREFIX,
+        "database_schema": get_settings().database_schema,
         "dataset": dataset,
         "random_seed": RANDOM_SEED,
         "base_time": BASE_TIME.isoformat(),

@@ -1,3 +1,5 @@
+SET search_path TO egor_davydov;
+
 CREATE INDEX IF NOT EXISTS ix_tickets_created_id
 ON tickets (created_at DESC, id DESC);
 

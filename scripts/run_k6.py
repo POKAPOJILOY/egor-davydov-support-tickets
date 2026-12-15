@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import platform
 import statistics
 import subprocess
 import threading
@@ -53,8 +54,12 @@ class ResourceMonitor:
                     row[f"{name}_cpu_percent"] = sum(self.process_value(p, "cpu") for p in processes)
                     row[f"{name}_memory_rss_bytes"] = sum(self.process_value(p, "memory") for p in processes)
                 with connection.cursor() as cursor:
-                    cursor.execute("SELECT count(*) FROM pg_stat_activity WHERE datname = current_database()")
-                    row["active_database_connections"] = cursor.fetchone()[0]
+                    cursor.execute("""
+                        SELECT count(*) FILTER (WHERE pid <> pg_backend_pid()),
+                               count(*) FILTER (WHERE state = 'active' AND pid <> pg_backend_pid())
+                        FROM pg_stat_activity WHERE datname = current_database()
+                    """)
+                    row["total_database_connections"], row["active_database_connections"] = cursor.fetchone()
                 self.samples.append(row)
                 self.stop_event.wait(0.5)
         finally:
@@ -69,7 +74,7 @@ class ResourceMonitor:
 
     def summary(self):
         result = {"samples": self.samples}
-        for key in ("app_cpu_percent", "postgres_cpu_percent", "app_memory_rss_bytes", "postgres_memory_rss_bytes", "active_database_connections"):
+        for key in ("app_cpu_percent", "postgres_cpu_percent", "app_memory_rss_bytes", "postgres_memory_rss_bytes", "total_database_connections", "active_database_connections"):
             values = [s[key] for s in self.samples if key in s]
             result[key] = {"mean": statistics.mean(values) if values else None, "max": max(values) if values else None}
         return result
@@ -89,11 +94,17 @@ def main():
     parser.add_argument("--app-pid", type=int, required=True)
     parser.add_argument("--postgres-pid", type=int, required=True)
     parser.add_argument("--stop-on-fail", action="store_true")
+    parser.add_argument("--cooldown", type=float, default=5.0, help="Пауза после ступени для возврата к простою")
     args = parser.parse_args()
     evidence = Path(os.getenv("EVIDENCE_DIR", "evidence"))
     evidence.mkdir(parents=True, exist_ok=True)
     database_url = os.environ["DATABASE_URL"]
     k6 = os.getenv("K6_BIN", "k6")
+    try:
+        code_commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    except (OSError, subprocess.SubprocessError):
+        code_commit = os.getenv("CODE_COMMIT", "unknown")
+    system = {"platform": platform.platform(), "logical_cpu": os.cpu_count(), "memory_bytes": psutil.virtual_memory().total}
     runs = []
     for rate in args.rates:
         summary_path = evidence / f"k6_{args.label}_{args.profile}_{rate}.json"
@@ -115,8 +126,10 @@ def main():
         run = {
             "label": args.label, "profile": args.profile, "rate_requests_per_second": rate,
             "duration": args.duration, "wall_time_seconds": elapsed, "exit_code": process.returncode,
-            "measured_at": datetime.now(timezone.utc).isoformat(),
+            "measured_at": datetime.now(timezone.utc).isoformat(), "code_commit": code_commit,
             "requests": metric(summary, "load_requests", "count", 0),
+            "actual_requests_per_second": metric(summary, "load_requests", "rate", 0),
+            "p50_ms": metric(summary, "load_http_duration", "med"),
             "p95_ms": metric(summary, "load_http_duration", "p(95)"),
             "max_ms": metric(summary, "load_http_duration", "max"),
             "unexpected_error_rate": metric(summary, "unexpected_errors", "rate", 1),
@@ -130,13 +143,15 @@ def main():
         print(json.dumps(runs[-1], ensure_ascii=False))
         if not run["passed"] and args.stop_on_fail:
             break
+        if rate != args.rates[-1]:
+            time.sleep(args.cooldown)
     suite_path = evidence / f"load_suite_{args.label}_{args.profile}.json"
     if suite_path.exists():
         previous = json.loads(suite_path.read_text(encoding="utf-8")).get("runs", [])
         by_rate = {r["rate_requests_per_second"]: r for r in previous}
         by_rate.update({r["rate_requests_per_second"]: r for r in runs})
         runs = [by_rate[key] for key in sorted(by_rate)]
-    suite = {"label": args.label, "profile": args.profile, "runs": runs, "maximum_passing_rate": max((r["rate_requests_per_second"] for r in runs if r["passed"]), default=0)}
+    suite = {"label": args.label, "profile": args.profile, "code_commit": code_commit, "system": system, "runs": runs, "maximum_passing_rate": max((r["rate_requests_per_second"] for r in runs if r["passed"]), default=0)}
     suite_path.write_text(json.dumps(suite, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"maximum_passing_rate={suite['maximum_passing_rate']}; {suite_path}")
 

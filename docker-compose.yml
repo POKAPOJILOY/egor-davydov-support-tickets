@@ -49,6 +49,7 @@ services:
     command: ["python", "-m", "uvicorn", "support.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
     environment: &service_environment
       DATABASE_URL: postgresql+psycopg://egor_davydov:egor_davydov_db@db:5432/egor_davydov_support
+      DATABASE_SCHEMA: egor_davydov
       SESSION_SECRET: egor_davydov_compose_only_change_in_production
       SESSION_COOKIE: egor_davydov_session
       SUMMARY_STRATEGY: ${SUMMARY_STRATEGY:-grouped}

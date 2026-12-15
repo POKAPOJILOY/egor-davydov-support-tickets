@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -15,6 +16,7 @@ def _bool(name: str, default: bool = False) -> bool:
 @dataclass(frozen=True)
 class Settings:
     database_url: str
+    database_schema: str
     session_secret: str
     session_cookie: str
     summary_strategy: str
@@ -36,11 +38,15 @@ def get_settings() -> Settings:
     notification_mode = os.getenv("NOTIFICATION_MODE", "sync").strip().lower()
     if notification_mode not in {"sync", "queue"}:
         raise ValueError("NOTIFICATION_MODE must be 'sync' or 'queue'")
+    database_schema = os.getenv("DATABASE_SCHEMA", "egor_davydov").strip()
+    if re.fullmatch(r"[a-z_][a-z0-9_]*", database_schema) is None:
+        raise ValueError("DATABASE_SCHEMA must be a lowercase PostgreSQL identifier")
     return Settings(
         database_url=os.getenv(
             "DATABASE_URL",
             "postgresql+psycopg://egor_davydov@127.0.0.1:55432/egor_davydov_support",
         ),
+        database_schema=database_schema,
         session_secret=os.getenv("SESSION_SECRET", "egor_davydov_local_coursework_secret"),
         session_cookie=os.getenv("SESSION_COOKIE", "egor_davydov_session"),
         summary_strategy=strategy,
