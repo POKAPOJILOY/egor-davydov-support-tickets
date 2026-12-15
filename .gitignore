@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+node_modules/
+dist/
+*.log
+*.pid
+*.svg
+!evidence/**/*.svg
+!evidence/**/*.log
+evidence/runtime/
+.DS_Store

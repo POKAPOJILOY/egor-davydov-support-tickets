@@ -1,0 +1,97 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: load/k6.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 300 max VUs, 32s max duration (incl. graceful stop):
+              * load: 1.00 iterations/s for 2s (maxVUs: 30-300, exec: mixed, gracefulStop: 30s)
+
+
+Run    [ 100% ] setup()
+load   [   0% ]
+
+running (02.0s), 000/030 VUs, 1 complete and 0 interrupted iterations
+load   [  37% ] 000/030 VUs  0.7s/2s  1.00 iters/s
+
+running (03.0s), 000/030 VUs, 2 complete and 0 interrupted iterations
+load   [  87% ] 000/030 VUs  1.7s/2s  1.00 iters/s
+
+=== egor_davydov mixed ===
+{
+  "iterations": {
+    "type": "counter",
+    "contains": "default",
+    "values": {
+      "count": 3,
+      "rate": 0.9189976677462756
+    }
+  },
+  "load_http_duration": {
+    "type": "trend",
+    "contains": "time",
+    "values": {
+      "avg": 14.466852666666666,
+      "min": 8.455537,
+      "med": 9.387678,
+      "max": 25.557343,
+      "p(90)": 22.323410000000003,
+      "p(95)": 23.9403765
+    },
+    "thresholds": {
+      "p(95)<500": {
+        "ok": true
+      }
+    }
+  },
+  "unexpected_errors": {
+    "type": "rate",
+    "contains": "default",
+    "values": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 3
+    },
+    "thresholds": {
+      "rate<0.01": {
+        "ok": true
+      }
+    }
+  },
+  "http_req_duration": {
+    "contains": "time",
+    "values": {
+      "avg": 324.30991275,
+      "min": 8.455537,
+      "med": 17.4725105,
+      "max": 1253.839093,
+      "p(90)": 885.3545680000002,
+      "p(95)": 1069.5968304999997
+    },
+    "type": "trend"
+  },
+  "load_requests": {
+    "contains": "default",
+    "values": {
+      "count": 3,
+      "rate": 0.9189976677462756
+    },
+    "type": "counter"
+  },
+  "http_reqs": {
+    "values": {
+      "count": 4,
+      "rate": 1.2253302236617007
+    },
+    "type": "counter",
+    "contains": "default"
+  }
+}
+
+running (03.3s), 000/030 VUs, 3 complete and 0 interrupted iterations
+load ✓ [ 100% ] 000/030 VUs  2s  1.00 iters/s

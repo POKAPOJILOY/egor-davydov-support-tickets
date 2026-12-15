@@ -1,0 +1,37 @@
+{
+  "stage": "accumulate",
+  "measured_at": "2026-12-15T16:19:44.944621+00:00",
+  "notification_mode": "queue",
+  "ticket_ids": [
+    60590,
+    60591,
+    60592,
+    60593,
+    60594
+  ],
+  "event_ids": [
+    "d64e55e4-0a22-42b6-8d72-9ea76fb5cd64",
+    "5617ad73-28af-4387-ac8f-8b3bb1e89dec",
+    "ff547444-4e95-430b-a25b-23c749270ec4",
+    "2a74d64c-8617-424b-94be-7e4ac081d9bb",
+    "696e9de9-2144-4cc7-ae86-4e13da63e407"
+  ],
+  "http_response_ms": [
+    49.923304,
+    40.701746,
+    40.483136,
+    41.480557,
+    43.303508
+  ],
+  "http_p50_ms": 41.480557,
+  "http_p95_ms": 49.923304,
+  "notification_completion_ms": [],
+  "notification_p50_ms": null,
+  "notification_p95_ms": null,
+  "events": 5,
+  "processed_events": 0,
+  "receipts": [],
+  "queue_depth_after": 5,
+  "queue_depth_while_worker_stopped": 5,
+  "worker_state": "stopped"
+}

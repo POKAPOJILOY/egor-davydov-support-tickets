@@ -1,0 +1,92 @@
+name: egor_davydov
+
+services:
+  db:
+    image: postgres:15.20-bookworm
+    environment:
+      POSTGRES_USER: egor_davydov
+      POSTGRES_PASSWORD: egor_davydov_db
+      POSTGRES_DB: egor_davydov_support
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U egor_davydov -d egor_davydov_support"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  rabbitmq:
+    image: rabbitmq:3.10.8-management
+    environment:
+      RABBITMQ_DEFAULT_USER: egor_davydov
+      RABBITMQ_DEFAULT_PASS: egor_davydov_mq
+      RABBITMQ_DEFAULT_VHOST: egor_davydov
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  smtp:
+    build: .
+    command: ["python", "scripts/smtp_sink.py"]
+    environment:
+      SMTP_SINK_HOST: 0.0.0.0
+      SMTP_SINK_PORT: 25025
+      EVIDENCE_DIR: /app/evidence
+    volumes:
+      - evidence_data:/app/evidence
+
+  app:
+    build: .
+    command: ["python", "-m", "uvicorn", "support.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+    environment: &service_environment
+      DATABASE_URL: postgresql+psycopg://egor_davydov:egor_davydov_db@db:5432/egor_davydov_support
+      SESSION_SECRET: egor_davydov_compose_only_change_in_production
+      SESSION_COOKIE: egor_davydov_session
+      SUMMARY_STRATEGY: ${SUMMARY_STRATEGY:-grouped}
+      ENABLE_OPTIMIZED_INDEXES: ${ENABLE_OPTIMIZED_INDEXES:-1}
+      NOTIFICATION_MODE: ${NOTIFICATION_MODE:-queue}
+      RABBITMQ_URL: amqp://egor_davydov:egor_davydov_mq@rabbitmq:5672/egor_davydov
+      QUEUE_NAME: egor_davydov.notifications
+      SMTP_HOST: smtp
+      SMTP_PORT: 25025
+      MAIL_FROM: support@egor-davydov.local
+      EVIDENCE_DIR: /app/evidence
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      smtp:
+        condition: service_started
+    volumes:
+      - evidence_data:/app/evidence
+    ports:
+      - "8000:8000"
+
+  worker:
+    build: .
+    command: ["python", "-m", "support.worker"]
+    environment: *service_environment
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      smtp:
+        condition: service_started
+    volumes:
+      - evidence_data:/app/evidence
+
+volumes:
+  postgres_data:
+  rabbitmq_data:
+  evidence_data:

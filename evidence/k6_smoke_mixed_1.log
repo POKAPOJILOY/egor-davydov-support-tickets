@@ -1,0 +1,78 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: load/k6.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 300 max VUs, 32s max duration (incl. graceful stop):
+              * load: 1.00 iterations/s for 2s (maxVUs: 30-300, exec: mixed, gracefulStop: 30s)
+
+
+Run    [ 100% ] setup()
+load   [   0% ]
+
+running (02.0s), 000/030 VUs, 1 complete and 0 interrupted iterations
+load   [  46% ] 000/030 VUs  0.9s/2s  1.00 iters/s
+
+running (03.0s), 000/030 VUs, 2 complete and 0 interrupted iterations
+load   [  96% ] 000/030 VUs  1.9s/2s  1.00 iters/s
+
+=== egor_davydov mixed ===
+{
+  "unexpected_errors": {
+    "type": "rate",
+    "contains": "default",
+    "values": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 3
+    },
+    "thresholds": {
+      "rate<0.01": {
+        "ok": true
+      }
+    }
+  },
+  "http_reqs": {
+    "type": "counter",
+    "contains": "default",
+    "values": {
+      "count": 4,
+      "rate": 1.288097089596794
+    }
+  },
+  "iterations": {
+    "type": "counter",
+    "contains": "default",
+    "values": {
+      "rate": 0.9660728171975954,
+      "count": 3
+    }
+  },
+  "http_req_duration": {
+    "contains": "time",
+    "values": {
+      "min": 9.665988,
+      "med": 22.64832,
+      "max": 1077.269947,
+      "p(90)": 761.5363195000001,
+      "p(95)": 919.4031332499995,
+      "avg": 283.05814375
+    },
+    "thresholds": {
+      "p(95)<500": {
+        "ok": false
+      }
+    },
+    "type": "trend"
+  }
+}
+
+running (03.1s), 000/030 VUs, 3 complete and 0 interrupted iterations
+load ✓ [ 100% ] 000/030 VUs  2s  1.00 iters/s
+time="2026-12-15T23:53:47+08:00" level=error msg="thresholds on metrics 'http_req_duration' have been crossed"

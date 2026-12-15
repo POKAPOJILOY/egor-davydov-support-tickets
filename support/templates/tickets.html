@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">Рабочая очередь</p><h1>Заявки</h1><p class="muted">Обращения, сроки первого ответа и история работы.</p></div>
+  <button class="button button-primary" id="open-new-ticket" type="button">Новая заявка</button>
+</div>
+<section class="ticket-workspace" aria-label="Список заявок">
+  <div class="ticket-main">
+    <form class="filters" id="ticket-filters">
+      <label class="search-field"><span>Поиск</span><input type="search" name="q" placeholder="Тема или текст обращения" maxlength="200"></label>
+      <label><span>Статус</span><select name="status"><option value="">Все статусы</option><option value="new">Новая</option><option value="in_work">В работе</option><option value="closed">Закрыта</option></select></label>
+      <label><span>Категория</span><select name="category_id" id="category-filter"><option value="">Все категории</option></select></label>
+      <div class="filter-actions"><button class="button button-secondary" type="submit">Применить</button><button class="text-button" id="reset-filters" type="button">Сбросить</button></div>
+    </form>
+    <div class="list-meta"><span id="ticket-total">Загрузка…</span><span id="query-indicator"></span></div>
+    <div class="table-wrap">
+      <table class="ticket-table">
+        <thead><tr><th>Номер</th><th>Тема</th><th>Категория</th><th>Статус</th><th>Первый ответ до</th></tr></thead>
+        <tbody id="ticket-rows"><tr><td colspan="5" class="empty-state">Загружаем заявки…</td></tr></tbody>
+      </table>
+    </div>
+    <nav class="pagination" aria-label="Страницы заявок"><button class="button button-secondary" id="previous-page" type="button">Назад</button><span id="page-indicator">—</span><button class="button button-secondary" id="next-page" type="button">Вперёд</button></nav>
+  </div>
+  {% if user.role == 'support' %}
+  <aside class="queue-aside" aria-labelledby="queue-title">
+    <p class="eyebrow">Сейчас в работе</p><h2 id="queue-title">Контроль сроков</h2>
+    <div id="mini-summary" class="mini-summary"><p class="muted">Загрузка сводки…</p></div>
+    <a class="underlined-link" href="/summary">Открыть полную сводку</a>
+  </aside>
+  {% endif %}
+</section>
+<dialog id="new-ticket-dialog" class="dialog">
+  <form id="new-ticket-form" class="stack-form">
+    <div class="dialog-heading"><div><p class="eyebrow">Новое обращение</p><h2>Создать заявку</h2></div><button class="icon-button" id="close-new-ticket" type="button" aria-label="Закрыть">×</button></div>
+    <label>Тема<input name="title" minlength="3" maxlength="200" required placeholder="Что случилось?"></label>
+    <label>Категория<select name="category_id" id="new-ticket-category" required><option value="">Выберите категорию</option></select></label>
+    <label>Описание<textarea name="description" minlength="10" maxlength="10000" rows="7" required placeholder="Опишите проблему, ожидаемый результат и уже выполненные действия"></textarea></label>
+    <p class="form-error" id="new-ticket-error" role="alert" hidden></p>
+    <div class="dialog-actions"><button class="button button-secondary" id="cancel-new-ticket" type="button">Отмена</button><button class="button button-primary" type="submit">Отправить заявку</button></div>
+  </form>
+</dialog>
+{% endblock %}

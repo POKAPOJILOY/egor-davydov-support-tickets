@@ -1,0 +1,35 @@
+{
+  "stage": "drain",
+  "measured_at": "2026-12-15T16:20:14.221020+00:00",
+  "ticket_ids": [
+    60590,
+    60591,
+    60592,
+    60593,
+    60594
+  ],
+  "event_ids": [
+    "d64e55e4-0a22-42b6-8d72-9ea76fb5cd64",
+    "5617ad73-28af-4387-ac8f-8b3bb1e89dec",
+    "ff547444-4e95-430b-a25b-23c749270ec4",
+    "2a74d64c-8617-424b-94be-7e4ac081d9bb",
+    "696e9de9-2144-4cc7-ae86-4e13da63e407"
+  ],
+  "wait_after_worker_start_ms": 18.6689860001934,
+  "processed_events": 5,
+  "delivery_counts": [
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "completion_ms_including_downtime": [
+    11400.485,
+    11340.726,
+    11288.190999999999,
+    11234.424,
+    11179.68
+  ],
+  "queue_depth_after": 0
+}

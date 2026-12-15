@@ -1,0 +1,151 @@
+{
+  "measured_at": "2026-12-15T16:29:09.559185+00:00",
+  "equal": true,
+  "rows": 10,
+  "open_count_total": 27696,
+  "violated_count_total": 21653,
+  "naive": [
+    {
+      "id": 1,
+      "name": "Доступ и учётные записи",
+      "response_minutes": 15,
+      "open_count": 3400,
+      "violated_count": 2570
+    },
+    {
+      "id": 2,
+      "name": "Рабочее место",
+      "response_minutes": 30,
+      "open_count": 2625,
+      "violated_count": 2055
+    },
+    {
+      "id": 3,
+      "name": "Программное обеспечение",
+      "response_minutes": 45,
+      "open_count": 2647,
+      "violated_count": 2108
+    },
+    {
+      "id": 4,
+      "name": "Сеть и подключение",
+      "response_minutes": 30,
+      "open_count": 2736,
+      "violated_count": 2118
+    },
+    {
+      "id": 5,
+      "name": "Почта и календарь",
+      "response_minutes": 60,
+      "open_count": 2758,
+      "violated_count": 2135
+    },
+    {
+      "id": 6,
+      "name": "Периферия",
+      "response_minutes": 90,
+      "open_count": 2709,
+      "violated_count": 2146
+    },
+    {
+      "id": 7,
+      "name": "Информационная безопасность",
+      "response_minutes": 20,
+      "open_count": 2654,
+      "violated_count": 2053
+    },
+    {
+      "id": 8,
+      "name": "Закупка и замена",
+      "response_minutes": 240,
+      "open_count": 2714,
+      "violated_count": 2134
+    },
+    {
+      "id": 9,
+      "name": "Корпоративные системы",
+      "response_minutes": 120,
+      "open_count": 2710,
+      "violated_count": 2124
+    },
+    {
+      "id": 10,
+      "name": "Прочие обращения",
+      "response_minutes": 180,
+      "open_count": 2743,
+      "violated_count": 2210
+    }
+  ],
+  "grouped": [
+    {
+      "id": 1,
+      "name": "Доступ и учётные записи",
+      "response_minutes": 15,
+      "open_count": 3400,
+      "violated_count": 2570
+    },
+    {
+      "id": 2,
+      "name": "Рабочее место",
+      "response_minutes": 30,
+      "open_count": 2625,
+      "violated_count": 2055
+    },
+    {
+      "id": 3,
+      "name": "Программное обеспечение",
+      "response_minutes": 45,
+      "open_count": 2647,
+      "violated_count": 2108
+    },
+    {
+      "id": 4,
+      "name": "Сеть и подключение",
+      "response_minutes": 30,
+      "open_count": 2736,
+      "violated_count": 2118
+    },
+    {
+      "id": 5,
+      "name": "Почта и календарь",
+      "response_minutes": 60,
+      "open_count": 2758,
+      "violated_count": 2135
+    },
+    {
+      "id": 6,
+      "name": "Периферия",
+      "response_minutes": 90,
+      "open_count": 2709,
+      "violated_count": 2146
+    },
+    {
+      "id": 7,
+      "name": "Информационная безопасность",
+      "response_minutes": 20,
+      "open_count": 2654,
+      "violated_count": 2053
+    },
+    {
+      "id": 8,
+      "name": "Закупка и замена",
+      "response_minutes": 240,
+      "open_count": 2714,
+      "violated_count": 2134
+    },
+    {
+      "id": 9,
+      "name": "Корпоративные системы",
+      "response_minutes": 120,
+      "open_count": 2710,
+      "violated_count": 2124
+    },
+    {
+      "id": 10,
+      "name": "Прочие обращения",
+      "response_minutes": 180,
+      "open_count": 2743,
+      "violated_count": 2210
+    }
+  ]
+}

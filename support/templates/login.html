@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход · egor_davydov support</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body data-page="login" class="login-page">
+  <main class="login-layout" id="content">
+    <section class="login-intro" aria-labelledby="login-brand">
+      <a class="brand brand-login" href="/login">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 4h22v17H15l-7 6v-6H5z"/><path class="brand-mark-line" d="M10 10h12M10 15h8"/></svg>
+        <span><strong>egor_davydov</strong><small>служба поддержки</small></span>
+      </a>
+      <div>
+        <p class="eyebrow">Единое окно обращений</p>
+        <h1 id="login-brand">Разбираемся<br>по существу.</h1>
+        <p class="login-lead">Заявки, первый ответ и нормативное время реакции — в одной рабочей очереди.</p>
+      </div>
+      <p class="login-note">Учебный проект · БИСТ-24-ПО-2 · 2026</p>
+    </section>
+    <section class="login-panel" aria-labelledby="login-title">
+      <div class="login-form-wrap">
+        <p class="eyebrow">Личный кабинет</p>
+        <h2 id="login-title">Войти в систему</h2>
+        <p class="muted">Используйте учётную запись сотрудника или автора заявки.</p>
+        <form id="login-form" class="stack-form">
+          <label>Имя пользователя<input name="username" autocomplete="username" required value="demo" autofocus></label>
+          <label>Пароль<input name="password" type="password" autocomplete="current-password" required value="demo12345"></label>
+          <p class="form-error" id="login-error" role="alert" hidden></p>
+          <button class="button button-primary button-wide" type="submit">Войти</button>
+        </form>
+        <div class="demo-credentials">
+          <span>Доступ для проверки</span>
+          <code>demo / demo12345</code>
+          <small>Сотрудник поддержки. Учётная запись создаётся при заполнении базы.</small>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

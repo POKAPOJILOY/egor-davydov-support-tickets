@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="detail-layout" data-ticket-id="{{ ticket.id }}" data-ticket-status="{{ ticket.status }}">
+  <article class="ticket-detail">
+    <a class="back-link" href="/tickets">← Все заявки</a>
+    <header class="detail-header">
+      <div class="detail-kicker"><span class="mono">#{{ ticket.id }}</span><span class="status status-{{ ticket.status }}"><span></span>{{ status_labels[ticket.status] }}</span></div>
+      <h1>{{ ticket.title }}</h1>
+      <dl class="ticket-meta"><div><dt>Категория</dt><dd>{{ ticket.category.name }}</dd></div><div><dt>Автор</dt><dd>{{ ticket.author.full_name }}</dd></div><div><dt>Создана</dt><dd>{{ ticket.created_at|ru_datetime }}</dd></div><div><dt>Норматив ответа</dt><dd>{{ ticket.category.response_minutes }} мин</dd></div></dl>
+    </header>
+    <section class="description-block"><h2>Описание</h2><p>{{ ticket.description }}</p></section>
+    <section class="comments-section" aria-labelledby="comments-title">
+      <div class="section-heading"><h2 id="comments-title">Переписка</h2><span>{{ ticket.comments|length }}</span></div>
+      <div class="comment-list">
+        {% for comment in ticket.comments %}
+        <article class="comment {% if comment.author.role == 'support' %}comment-support{% endif %}"><header><strong>{{ comment.author.full_name }}</strong><span>{{ 'поддержка' if comment.author.role == 'support' else 'автор' }} · {{ comment.created_at|ru_datetime }}</span></header><p>{{ comment.body }}</p></article>
+        {% else %}<p class="empty-state">Комментариев пока нет. Первый ответ сотрудника зафиксирует время реакции.</p>{% endfor %}
+      </div>
+      {% if ticket.status != 'closed' %}
+      <form id="comment-form" class="comment-form"><label for="comment-body">Добавить комментарий</label><textarea id="comment-body" name="body" rows="4" minlength="2" maxlength="5000" required placeholder="Ваше сообщение"></textarea><p class="form-error" id="comment-error" role="alert" hidden></p><button class="button button-primary" type="submit">Отправить</button></form>
+      {% else %}<p class="closed-notice">Заявка закрыта. Переписка доступна только для чтения.</p>{% endif %}
+    </section>
+  </article>
+  <aside class="detail-aside">
+    <section><p class="eyebrow">Состояние</p><h2>Работа с заявкой</h2>
+      {% if user.role == 'support' %}
+      <form id="status-form" class="stack-form"><label>Статус<select name="status"><option value="new" {% if ticket.status == 'new' %}selected{% endif %}>Новая</option><option value="in_work" {% if ticket.status == 'in_work' %}selected{% endif %}>В работе</option><option value="closed" {% if ticket.status == 'closed' %}selected{% endif %}>Закрыта</option></select></label><p class="form-error" id="status-error" role="alert" hidden></p><button class="button button-primary button-wide" type="submit">Сохранить статус</button></form>
+      {% else %}<p class="muted">Текущий статус: <strong>{{ status_labels[ticket.status] }}</strong>. Его меняет сотрудник поддержки.</p>{% endif %}
+    </section>
+    <section class="aside-facts"><div><span>Первый ответ</span><strong>{{ ticket.first_response_at|ru_datetime }}</strong></div><div><span>Обновлена</span><strong>{{ ticket.updated_at|ru_datetime }}</strong></div><div><span>Идентификатор</span><strong class="mono">egor_davydov:{{ ticket.id }}</strong></div></section>
+  </aside>
+</div>
+{% endblock %}

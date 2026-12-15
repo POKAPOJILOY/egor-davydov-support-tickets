@@ -1,0 +1,15 @@
+fastapi==0.116.1
+uvicorn[standard]==0.35.0
+SQLAlchemy==2.0.59
+psycopg[binary]==3.3.10
+pydantic>=2.11,<3
+Jinja2>=3.1,<4
+itsdangerous==2.2.0
+bcrypt==4.3.0
+pika==1.5.1
+python-multipart==0.0.34
+httpx>=0.28,<1
+pytest==9.2.0
+psutil==7.2.2
+aiosmtpd==1.4.6
+py-spy==0.4.4

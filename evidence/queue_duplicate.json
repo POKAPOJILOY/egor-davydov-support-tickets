@@ -1,0 +1,11 @@
+{
+  "stage": "duplicate",
+  "event_id": "d64e55e4-0a22-42b6-8d72-9ea76fb5cd64",
+  "delivery_count_before": 1,
+  "delivery_count_after": 2,
+  "receipt_count_before": 1,
+  "receipt_count_after": 1,
+  "same_message_id": true,
+  "queue_depth_after": 0,
+  "measured_at": "2026-12-15T16:20:20.187421+00:00"
+}

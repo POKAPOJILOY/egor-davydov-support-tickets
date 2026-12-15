@@ -1,0 +1,22 @@
+{
+  "label": "baseline",
+  "profile": "heavy",
+  "runs": [
+    {
+      "label": "baseline",
+      "profile": "heavy",
+      "rate_requests_per_second": 1,
+      "duration": "30s",
+      "wall_time_seconds": 31.149837185999786,
+      "exit_code": 99,
+      "measured_at": "2026-12-15T15:56:54.717930+00:00",
+      "requests": 31,
+      "p95_ms": 671.6937355,
+      "max_ms": 687.541405,
+      "unexpected_error_rate": 0,
+      "dropped_iterations": 0,
+      "passed": false
+    }
+  ],
+  "maximum_passing_rate": 0
+}

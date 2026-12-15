@@ -1,0 +1,22 @@
+{
+  "label": "optimized_final",
+  "profile": "mixed",
+  "runs": [
+    {
+      "label": "optimized_final",
+      "profile": "mixed",
+      "rate_requests_per_second": 32,
+      "duration": "30s",
+      "wall_time_seconds": 30.62696216599943,
+      "exit_code": 0,
+      "measured_at": "2026-12-15T16:26:42.266002+00:00",
+      "requests": 961,
+      "p95_ms": 23.437051,
+      "max_ms": 50.090444,
+      "unexpected_error_rate": 0,
+      "dropped_iterations": 0,
+      "passed": true
+    }
+  ],
+  "maximum_passing_rate": 32
+}

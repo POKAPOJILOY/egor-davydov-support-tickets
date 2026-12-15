@@ -1,0 +1,24 @@
+Sort  (cost=4919.50..4919.52 rows=10 width=60) (actual time=14.595..14.597 rows=10 loops=1)
+  Sort Key: c.id
+  Sort Method: quicksort  Memory: 26kB
+  Buffers: shared hit=3527
+  ->  HashAggregate  (cost=4919.23..4919.33 rows=10 width=60) (actual time=14.588..14.591 rows=10 loops=1)
+        Group Key: c.id
+        Batches: 1  Memory Usage: 24kB
+        Buffers: shared hit=3527
+        ->  Hash Right Join  (cost=1.23..4378.31 rows=27046 width=64) (actual time=0.008..10.332 rows=26903 loops=1)
+              Hash Cond: (t.category_id = c.id)
+              Buffers: shared hit=3527
+              ->  Seq Scan on tickets t  (cost=0.00..4276.00 rows=27046 width=24) (actual time=0.002..6.641 rows=26903 loops=1)
+                    Filter: ((status)::text = ANY ('{new,in_work}'::text[]))
+                    Rows Removed by Filter: 33097
+                    Buffers: shared hit=3526
+              ->  Hash  (cost=1.10..1.10 rows=10 width=44) (actual time=0.004..0.005 rows=10 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                    Buffers: shared hit=1
+                    ->  Seq Scan on categories c  (cost=0.00..1.10 rows=10 width=44) (actual time=0.001..0.002 rows=10 loops=1)
+                          Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=7
+Planning Time: 0.083 ms
+Execution Time: 14.619 ms

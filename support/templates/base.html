@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Сервис учёта заявок в службу поддержки — курсовой проект egor_davydov">
+  <title>{{ title }} · egor_davydov support</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body data-page="{{ active_page|default('') }}">
+  <a class="skip-link" href="#content">К основному содержимому</a>
+  <header class="topbar">
+    <a class="brand" href="/tickets" aria-label="egor_davydov support — к заявкам">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 4h22v17H15l-7 6v-6H5z"/><path class="brand-mark-line" d="M10 10h12M10 15h8"/></svg>
+      <span><strong>egor_davydov</strong><small>служба поддержки</small></span>
+    </a>
+    {% if user %}
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a href="/tickets" {% if active_page == 'tickets' %}aria-current="page"{% endif %}>Заявки</a>
+      {% if user.role == 'support' %}<a href="/summary" {% if active_page == 'summary' %}aria-current="page"{% endif %}>Сводка</a>{% endif %}
+    </nav>
+    <div class="account">
+      <span class="account-copy"><strong>{{ user.full_name }}</strong><small>{{ 'сотрудник' if user.role == 'support' else 'пользователь' }}</small></span>
+      <button class="text-button" id="logout-button" type="button">Выйти</button>
+    </div>
+    {% endif %}
+  </header>
+  <main id="content" class="page-shell">
+    {% block content %}{% endblock %}
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

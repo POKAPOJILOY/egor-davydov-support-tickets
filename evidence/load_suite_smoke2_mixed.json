@@ -1,0 +1,22 @@
+{
+  "label": "smoke2",
+  "profile": "mixed",
+  "runs": [
+    {
+      "label": "smoke2",
+      "profile": "mixed",
+      "rate_requests_per_second": 1,
+      "duration": "2s",
+      "wall_time_seconds": 3.600550314999964,
+      "exit_code": 0,
+      "measured_at": "2026-12-15T15:54:56.860676+00:00",
+      "requests": 3,
+      "p95_ms": 23.9403765,
+      "max_ms": 25.557343,
+      "unexpected_error_rate": 0,
+      "dropped_iterations": 0,
+      "passed": true
+    }
+  ],
+  "maximum_passing_rate": 1
+}

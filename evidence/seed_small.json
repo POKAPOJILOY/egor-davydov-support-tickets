@@ -1,0 +1,23 @@
+{
+  "prefix": "egor_davydov",
+  "dataset": "small",
+  "random_seed": 24022026,
+  "base_time": "2026-12-15T00:00:00+00:00",
+  "expected": {
+    "users": 50,
+    "categories": 5,
+    "tickets": 300,
+    "comments": 900
+  },
+  "actual": {
+    "users": 50,
+    "categories": 5,
+    "tickets": 300,
+    "comments": 900
+  },
+  "postgresql_version": "15.20 (Debian 15.20-0+deb12u1)",
+  "accounts": {
+    "support": "demo / demo12345",
+    "user": "user / user12345"
+  }
+}

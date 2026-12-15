@@ -1,0 +1,22 @@
+{
+  "label": "optimized_final",
+  "profile": "heavy",
+  "runs": [
+    {
+      "label": "optimized_final",
+      "profile": "heavy",
+      "rate_requests_per_second": 64,
+      "duration": "30s",
+      "wall_time_seconds": 30.522081985000113,
+      "exit_code": 0,
+      "measured_at": "2026-12-15T16:27:13.066056+00:00",
+      "requests": 1920,
+      "p95_ms": 30.940744549999998,
+      "max_ms": 54.157238,
+      "unexpected_error_rate": 0,
+      "dropped_iterations": 0,
+      "passed": true
+    }
+  ],
+  "maximum_passing_rate": 64
+}

@@ -1,0 +1,83 @@
+py-spy> Sampling process 200 times a second for 42 seconds. Press Control-C to exit.
+
+INFO:     Started server process [23495]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+INFO:     127.0.0.1:42316 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42318 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42328 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42344 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42354 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42356 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42366 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42382 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42386 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42396 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42400 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42406 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42412 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42424 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42414 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42430 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42426 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42436 - "GET /api/summary HTTP/1.1" 200 OK
+py-spy> 1.00s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 1.27s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 1.62s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 2.04s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 2.49s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 3.02s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+INFO:     127.0.0.1:53392 - "GET /api/summary HTTP/1.1" 200 OK
+py-spy> 3.52s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+INFO:     127.0.0.1:53378 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53398 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53446 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53402 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53430 - "GET /api/summary HTTP/1.1" 200 OK
+py-spy> 4.03s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 4.51s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 5.03s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 5.56s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 6.08s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 6.67s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 7.21s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 7.78s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 8.28s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 8.74s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 9.28s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 9.73s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 10.28s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 10.78s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+INFO:     127.0.0.1:53498 - "GET /api/summary HTTP/1.1" 200 OK
+py-spy> 11.32s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+INFO:     127.0.0.1:53418 - "GET /api/summary HTTP/1.1" 200 OK
+py-spy> 11.80s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 12.34s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 12.87s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 13.36s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 13.85s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+INFO:     127.0.0.1:46744 - "GET /api/summary HTTP/1.1" 200 OK
+py-spy> 14.21s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 14.70s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 15.11s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+INFO:     127.0.0.1:53392 - "GET /api/summary HTTP/1.1" 200 OK
+py-spy> 15.43s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 15.96s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+INFO:     127.0.0.1:53422 - "GET /api/summary HTTP/1.1" 200 OK
+py-spy> 16.38s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+INFO:     127.0.0.1:46678 - "GET /api/summary HTTP/1.1" 200 OK
+py-spy> 16.89s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 17.39s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+INFO:     127.0.0.1:53458 - "GET /api/summary HTTP/1.1" 200 OK
+py-spy> 17.78s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+INFO:     127.0.0.1:46714 - "GET /api/summary HTTP/1.1" 200 OK
+py-spy> 18.28s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 18.76s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+INFO:     127.0.0.1:46746 - "GET /api/summary HTTP/1.1" 200 OK
+py-spy> 19.20s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 19.61s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 19.94s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 20.41s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 20.88s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> Wrote flamegraph data to '/tmp/egor_davydov_profile_app/profile_naive.svg'. Samples: 76420 Errors: 3

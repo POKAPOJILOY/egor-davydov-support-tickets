@@ -1,0 +1,67 @@
+{
+  "stage": "queue_live",
+  "measured_at": "2026-12-15T16:20:19.627416+00:00",
+  "notification_mode": "queue",
+  "ticket_ids": [
+    60595,
+    60596,
+    60597,
+    60598,
+    60599
+  ],
+  "event_ids": [
+    "180b5b12-1b39-4976-9489-3a8d9428a4f0",
+    "1a74e597-bcba-42f4-bc16-c007810c457b",
+    "ebae2edd-5de3-4e48-8613-a7e2d1686493",
+    "37091b80-db0e-42d1-979f-b8ecbc02cc02",
+    "ec9210ca-2c98-4aae-9126-0ca91b805f7e"
+  ],
+  "http_response_ms": [
+    66.013468,
+    74.318376,
+    59.094612,
+    55.018929,
+    56.73149
+  ],
+  "http_p50_ms": 59.094612,
+  "http_p95_ms": 74.318376,
+  "notification_completion_ms": [
+    41.357,
+    63.184000000000005,
+    32.522000000000006,
+    33.672,
+    43.949000000000005
+  ],
+  "notification_p50_ms": 41.357,
+  "notification_p95_ms": 63.184000000000005,
+  "events": 5,
+  "processed_events": 5,
+  "receipts": [
+    {
+      "event_id": "180b5b12-1b39-4976-9489-3a8d9428a4f0",
+      "message_id": "<277cc37a-b28a-4764-be24-31a30dc0468c@egor-davydov.local>",
+      "smtp_file_exists": true
+    },
+    {
+      "event_id": "1a74e597-bcba-42f4-bc16-c007810c457b",
+      "message_id": "<6d2e1978-ecd7-4be7-98e3-577210fa9643@egor-davydov.local>",
+      "smtp_file_exists": true
+    },
+    {
+      "event_id": "ebae2edd-5de3-4e48-8613-a7e2d1686493",
+      "message_id": "<4e9b6323-e295-4154-9c7c-741ff6d66c3a@egor-davydov.local>",
+      "smtp_file_exists": true
+    },
+    {
+      "event_id": "37091b80-db0e-42d1-979f-b8ecbc02cc02",
+      "message_id": "<f0b96c2f-5adc-4cc1-bc73-ef6545809f7b@egor-davydov.local>",
+      "smtp_file_exists": true
+    },
+    {
+      "event_id": "ec9210ca-2c98-4aae-9126-0ca91b805f7e",
+      "message_id": "<ce45aec3-d865-4ccb-b476-ba0fe51adfcd@egor-davydov.local>",
+      "smtp_file_exists": true
+    }
+  ],
+  "queue_depth_after": 0
+}

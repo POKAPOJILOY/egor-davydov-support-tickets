@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">Норматив реакции</p><h1>Сводка по категориям</h1><p class="muted">Только открытые заявки. Нарушением считается первый ответ позже срока категории.</p></div>
+  <button class="button button-secondary" id="refresh-summary" type="button">Обновить</button>
+</div>
+<section class="summary-strip" aria-label="Итоги"><div><span>Открыто</span><strong id="summary-open">—</strong></div><div><span>С нарушением срока</span><strong id="summary-violated">—</strong></div><div><span>Доля нарушений</span><strong id="summary-share">—</strong></div></section>
+<section class="summary-content">
+  <div class="table-wrap"><table class="summary-table"><thead><tr><th>Категория</th><th>Норматив</th><th>Открыто</th><th>Нарушения</th><th>Доля</th></tr></thead><tbody id="summary-rows"><tr><td colspan="5" class="empty-state">Загружаем показатели…</td></tr></tbody></table></div>
+  <aside class="method-note"><p class="eyebrow">Как читать</p><h2>Один запрос,<br>одна картина</h2><p>Сводка собирается группировкой по категориям. Если первого ответа ещё нет, вместо него используется текущее время.</p><p>Режим расчёта: <code id="summary-strategy">уточняется…</code></p><p class="mono">egor_davydov.summary</p></aside>
+</section>
+{% endblock %}
