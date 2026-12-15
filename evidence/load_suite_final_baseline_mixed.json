@@ -1,0 +1,31 @@
+{
+  "label": "final_baseline",
+  "profile": "mixed",
+  "code_commit": "87095683e9f87b872a3bfe6e3ef3316769938ca9",
+  "system": {
+    "platform": "Linux-6.18.62-x86_64-with-glibc2.36",
+    "logical_cpu": 2,
+    "memory_bytes": 4132876288
+  },
+  "runs": [
+    {
+      "label": "final_baseline",
+      "profile": "mixed",
+      "rate_requests_per_second": 1,
+      "duration": "30s",
+      "wall_time_seconds": 30.671220162000054,
+      "exit_code": 99,
+      "measured_at": "2026-12-15T17:45:51.506193+00:00",
+      "code_commit": "87095683e9f87b872a3bfe6e3ef3316769938ca9",
+      "requests": 30,
+      "actual_requests_per_second": 0.9906694705679355,
+      "p50_ms": 33.492598,
+      "p95_ms": 506.11447895,
+      "max_ms": 569.739536,
+      "unexpected_error_rate": 0,
+      "dropped_iterations": 0,
+      "passed": false
+    }
+  ],
+  "maximum_passing_rate": 0
+}

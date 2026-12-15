@@ -1,0 +1,200 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: load/k6.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 300 max VUs, 30s max duration (incl. graceful stop):
+              * load: 128.00 iterations/s for 30s (maxVUs: 30-300, exec: heavy)
+
+
+running (01.0s), 032/044 VUs, 50 complete and 0 interrupted iterations
+load   [   2% ] 032/044 VUs  00.7s/30s  128.00 iters/s
+
+running (02.0s), 048/057 VUs, 149 complete and 0 interrupted iterations
+load   [   6% ] 048/057 VUs  01.7s/30s  128.00 iters/s
+
+running (03.0s), 066/068 VUs, 248 complete and 0 interrupted iterations
+load   [   9% ] 066/068 VUs  02.7s/30s  128.00 iters/s
+
+running (04.0s), 080/084 VUs, 345 complete and 0 interrupted iterations
+load   [  12% ] 080/084 VUs  03.7s/30s  128.00 iters/s
+
+running (05.0s), 136/137 VUs, 364 complete and 0 interrupted iterations
+load   [  16% ] 136/137 VUs  04.7s/30s  128.00 iters/s
+
+running (06.0s), 200/201 VUs, 364 complete and 0 interrupted iterations
+load   [  19% ] 200/201 VUs  05.7s/30s  128.00 iters/s
+
+running (07.0s), 264/265 VUs, 364 complete and 0 interrupted iterations
+load   [  22% ] 264/265 VUs  06.7s/30s  128.00 iters/s
+time="2026-12-16T02:21:39+08:00" level=warning msg="Insufficient VUs, reached 300 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=load
+
+running (08.0s), 300/300 VUs, 364 complete and 0 interrupted iterations
+load   [  26% ] 300/300 VUs  07.7s/30s  128.00 iters/s
+
+running (09.0s), 300/300 VUs, 364 complete and 0 interrupted iterations
+load   [  29% ] 300/300 VUs  08.7s/30s  128.00 iters/s
+
+running (10.0s), 300/300 VUs, 364 complete and 0 interrupted iterations
+load   [  32% ] 300/300 VUs  09.7s/30s  128.00 iters/s
+
+running (11.0s), 300/300 VUs, 364 complete and 0 interrupted iterations
+load   [  36% ] 300/300 VUs  10.7s/30s  128.00 iters/s
+
+running (12.0s), 300/300 VUs, 364 complete and 0 interrupted iterations
+load   [  39% ] 300/300 VUs  11.7s/30s  128.00 iters/s
+
+running (13.0s), 300/300 VUs, 364 complete and 0 interrupted iterations
+load   [  42% ] 300/300 VUs  12.7s/30s  128.00 iters/s
+
+running (14.0s), 300/300 VUs, 364 complete and 0 interrupted iterations
+load   [  46% ] 300/300 VUs  13.7s/30s  128.00 iters/s
+
+running (15.0s), 300/300 VUs, 364 complete and 0 interrupted iterations
+load   [  49% ] 300/300 VUs  14.7s/30s  128.00 iters/s
+
+running (16.0s), 300/300 VUs, 364 complete and 0 interrupted iterations
+load   [  52% ] 300/300 VUs  15.7s/30s  128.00 iters/s
+
+running (17.0s), 300/300 VUs, 364 complete and 0 interrupted iterations
+load   [  56% ] 300/300 VUs  16.7s/30s  128.00 iters/s
+
+running (18.0s), 300/300 VUs, 364 complete and 0 interrupted iterations
+load   [  59% ] 300/300 VUs  17.7s/30s  128.00 iters/s
+
+running (19.0s), 300/300 VUs, 364 complete and 0 interrupted iterations
+load   [  62% ] 300/300 VUs  18.7s/30s  128.00 iters/s
+
+running (20.0s), 300/300 VUs, 364 complete and 0 interrupted iterations
+load   [  66% ] 300/300 VUs  19.7s/30s  128.00 iters/s
+
+running (21.0s), 300/300 VUs, 364 complete and 0 interrupted iterations
+load   [  69% ] 300/300 VUs  20.7s/30s  128.00 iters/s
+
+running (22.0s), 300/300 VUs, 364 complete and 0 interrupted iterations
+load   [  72% ] 300/300 VUs  21.7s/30s  128.00 iters/s
+
+running (23.0s), 300/300 VUs, 364 complete and 0 interrupted iterations
+load   [  76% ] 300/300 VUs  22.7s/30s  128.00 iters/s
+
+running (24.0s), 300/300 VUs, 364 complete and 0 interrupted iterations
+load   [  79% ] 300/300 VUs  23.7s/30s  128.00 iters/s
+
+running (25.0s), 300/300 VUs, 364 complete and 0 interrupted iterations
+load   [  82% ] 300/300 VUs  24.7s/30s  128.00 iters/s
+
+running (26.0s), 300/300 VUs, 364 complete and 0 interrupted iterations
+load   [  86% ] 300/300 VUs  25.7s/30s  128.00 iters/s
+
+running (27.0s), 300/300 VUs, 364 complete and 0 interrupted iterations
+load   [  89% ] 300/300 VUs  26.7s/30s  128.00 iters/s
+
+running (28.0s), 300/300 VUs, 364 complete and 0 interrupted iterations
+load   [  92% ] 300/300 VUs  27.7s/30s  128.00 iters/s
+
+running (29.0s), 300/300 VUs, 364 complete and 0 interrupted iterations
+load   [  96% ] 300/300 VUs  28.7s/30s  128.00 iters/s
+
+running (30.0s), 300/300 VUs, 364 complete and 0 interrupted iterations
+load   [  99% ] 300/300 VUs  29.7s/30s  128.00 iters/s
+
+=== egor_davydov heavy ===
+{
+  "load_http_duration": {
+    "type": "trend",
+    "contains": "time",
+    "values": {
+      "avg": 489.09217948076906,
+      "min": 27.456918,
+      "med": 457.7146325,
+      "max": 1404.027796,
+      "p(90)": 699.9254142999999,
+      "p(95)": 752.2044581499999
+    },
+    "thresholds": {
+      "p(95)<500": {
+        "ok": false
+      }
+    }
+  },
+  "http_req_duration": {
+    "type": "trend",
+    "contains": "time",
+    "values": {
+      "avg": 487.09676103005455,
+      "min": 8.91413,
+      "med": 457.072577,
+      "max": 1404.027796,
+      "p(90)": 699.6763185,
+      "p(95)": 752.18084025
+    }
+  },
+  "load_requests": {
+    "type": "counter",
+    "contains": "default",
+    "values": {
+      "count": 364,
+      "rate": 12.022929455262744
+    }
+  },
+  "unexpected_errors": {
+    "thresholds": {
+      "rate<0.01": {
+        "ok": true
+      }
+    },
+    "type": "rate",
+    "contains": "default",
+    "values": {
+      "fails": 364,
+      "rate": 0,
+      "passes": 0
+    }
+  },
+  "dropped_iterations": {
+    "type": "counter",
+    "contains": "default",
+    "values": {
+      "count": 3177,
+      "rate": 104.93639252574104
+    }
+  },
+  "http_reqs": {
+    "type": "counter",
+    "contains": "default",
+    "values": {
+      "count": 366,
+      "rate": 12.088989507214738
+    }
+  },
+  "iterations": {
+    "type": "counter",
+    "contains": "default",
+    "values": {
+      "count": 364,
+      "rate": 12.022929455262744
+    }
+  },
+  "http_req_duration{expected_response:true}": {
+    "type": "trend",
+    "contains": "time",
+    "values": {
+      "avg": 487.09676103005455,
+      "min": 8.91413,
+      "med": 457.072577,
+      "max": 1404.027796,
+      "p(90)": 699.6763185,
+      "p(95)": 752.18084025
+    }
+  }
+}
+
+running (30.3s), 000/300 VUs, 364 complete and 300 interrupted iterations
+load ✓ [ 100% ] 291/300 VUs  30s  128.00 iters/s
+time="2026-12-16T02:22:02+08:00" level=error msg="thresholds on metrics 'load_http_duration' have been crossed"

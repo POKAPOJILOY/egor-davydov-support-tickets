@@ -1,0 +1,190 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: load/k6.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 300 max VUs, 30s max duration (incl. graceful stop):
+              * load: 8.00 iterations/s for 30s (maxVUs: 30-300, exec: mixed)
+
+
+running (01.0s), 001/030 VUs, 6 complete and 0 interrupted iterations
+load   [   3% ] 001/030 VUs  00.8s/30s  8.00 iters/s
+
+running (02.0s), 001/030 VUs, 14 complete and 0 interrupted iterations
+load   [   6% ] 001/030 VUs  01.8s/30s  8.00 iters/s
+
+running (03.0s), 001/030 VUs, 22 complete and 0 interrupted iterations
+load   [   9% ] 001/030 VUs  02.8s/30s  8.00 iters/s
+
+running (04.0s), 001/030 VUs, 30 complete and 0 interrupted iterations
+load   [  13% ] 001/030 VUs  03.8s/30s  8.00 iters/s
+
+running (05.0s), 001/030 VUs, 38 complete and 0 interrupted iterations
+load   [  16% ] 001/030 VUs  04.8s/30s  8.00 iters/s
+
+running (06.0s), 001/030 VUs, 46 complete and 0 interrupted iterations
+load   [  19% ] 001/030 VUs  05.8s/30s  8.00 iters/s
+
+running (07.0s), 001/030 VUs, 54 complete and 0 interrupted iterations
+load   [  23% ] 001/030 VUs  06.8s/30s  8.00 iters/s
+
+running (08.0s), 001/030 VUs, 62 complete and 0 interrupted iterations
+load   [  26% ] 001/030 VUs  07.8s/30s  8.00 iters/s
+
+running (09.0s), 001/030 VUs, 70 complete and 0 interrupted iterations
+load   [  29% ] 001/030 VUs  08.8s/30s  8.00 iters/s
+
+running (10.0s), 001/030 VUs, 78 complete and 0 interrupted iterations
+load   [  33% ] 001/030 VUs  09.8s/30s  8.00 iters/s
+
+running (11.0s), 001/030 VUs, 86 complete and 0 interrupted iterations
+load   [  36% ] 001/030 VUs  10.8s/30s  8.00 iters/s
+
+running (12.0s), 001/030 VUs, 94 complete and 0 interrupted iterations
+load   [  39% ] 001/030 VUs  11.8s/30s  8.00 iters/s
+
+running (13.0s), 001/030 VUs, 102 complete and 0 interrupted iterations
+load   [  43% ] 001/030 VUs  12.8s/30s  8.00 iters/s
+
+running (14.0s), 001/030 VUs, 110 complete and 0 interrupted iterations
+load   [  46% ] 001/030 VUs  13.8s/30s  8.00 iters/s
+
+running (15.0s), 001/030 VUs, 118 complete and 0 interrupted iterations
+load   [  49% ] 001/030 VUs  14.8s/30s  8.00 iters/s
+
+running (16.0s), 001/030 VUs, 126 complete and 0 interrupted iterations
+load   [  53% ] 001/030 VUs  15.8s/30s  8.00 iters/s
+
+running (17.0s), 001/030 VUs, 134 complete and 0 interrupted iterations
+load   [  56% ] 001/030 VUs  16.8s/30s  8.00 iters/s
+
+running (18.0s), 001/030 VUs, 142 complete and 0 interrupted iterations
+load   [  59% ] 001/030 VUs  17.8s/30s  8.00 iters/s
+
+running (19.0s), 001/030 VUs, 150 complete and 0 interrupted iterations
+load   [  63% ] 001/030 VUs  18.8s/30s  8.00 iters/s
+
+running (20.0s), 001/030 VUs, 158 complete and 0 interrupted iterations
+load   [  66% ] 001/030 VUs  19.8s/30s  8.00 iters/s
+
+running (21.0s), 001/030 VUs, 166 complete and 0 interrupted iterations
+load   [  69% ] 001/030 VUs  20.8s/30s  8.00 iters/s
+
+running (22.0s), 001/030 VUs, 174 complete and 0 interrupted iterations
+load   [  73% ] 001/030 VUs  21.8s/30s  8.00 iters/s
+
+running (23.0s), 001/030 VUs, 182 complete and 0 interrupted iterations
+load   [  76% ] 001/030 VUs  22.8s/30s  8.00 iters/s
+
+running (24.0s), 001/030 VUs, 190 complete and 0 interrupted iterations
+load   [  79% ] 001/030 VUs  23.8s/30s  8.00 iters/s
+
+running (25.0s), 001/030 VUs, 198 complete and 0 interrupted iterations
+load   [  83% ] 001/030 VUs  24.8s/30s  8.00 iters/s
+
+running (26.0s), 001/030 VUs, 206 complete and 0 interrupted iterations
+load   [  86% ] 001/030 VUs  25.8s/30s  8.00 iters/s
+
+running (27.0s), 001/030 VUs, 214 complete and 0 interrupted iterations
+load   [  89% ] 001/030 VUs  26.8s/30s  8.00 iters/s
+
+running (28.0s), 001/030 VUs, 222 complete and 0 interrupted iterations
+load   [  93% ] 001/030 VUs  27.8s/30s  8.00 iters/s
+
+running (29.0s), 001/030 VUs, 230 complete and 0 interrupted iterations
+load   [  96% ] 001/030 VUs  28.8s/30s  8.00 iters/s
+
+running (30.0s), 001/030 VUs, 238 complete and 0 interrupted iterations
+load   [  99% ] 001/030 VUs  29.8s/30s  8.00 iters/s
+
+=== egor_davydov mixed ===
+{
+  "unexpected_errors": {
+    "type": "rate",
+    "contains": "default",
+    "values": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 240
+    },
+    "thresholds": {
+      "rate<0.01": {
+        "ok": true
+      }
+    }
+  },
+  "http_req_duration{expected_response:true}": {
+    "type": "trend",
+    "contains": "time",
+    "values": {
+      "avg": 17.22639097107438,
+      "min": 2.70268,
+      "med": 18.560674,
+      "max": 232.926266,
+      "p(90)": 26.0286,
+      "p(95)": 34.8685565
+    }
+  },
+  "http_req_duration": {
+    "type": "trend",
+    "contains": "time",
+    "values": {
+      "max": 232.926266,
+      "p(90)": 26.0286,
+      "p(95)": 34.8685565,
+      "avg": 17.22639097107438,
+      "min": 2.70268,
+      "med": 18.560674
+    }
+  },
+  "load_requests": {
+    "type": "counter",
+    "contains": "default",
+    "values": {
+      "rate": 7.9351283871477065,
+      "count": 240
+    }
+  },
+  "http_reqs": {
+    "type": "counter",
+    "contains": "default",
+    "values": {
+      "count": 242,
+      "rate": 8.001254457040604
+    }
+  },
+  "iterations": {
+    "type": "counter",
+    "contains": "default",
+    "values": {
+      "count": 240,
+      "rate": 7.9351283871477065
+    }
+  },
+  "load_http_duration": {
+    "values": {
+      "avg": 16.361599954166664,
+      "min": 2.70268,
+      "med": 18.560674,
+      "max": 40.976988,
+      "p(90)": 25.723976,
+      "p(95)": 34.6093295
+    },
+    "thresholds": {
+      "p(95)<500": {
+        "ok": true
+      }
+    },
+    "type": "trend",
+    "contains": "time"
+  }
+}
+
+running (30.2s), 000/030 VUs, 240 complete and 1 interrupted iterations
+load ✓ [ 100% ] 001/030 VUs  30s  8.00 iters/s

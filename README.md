@@ -2,46 +2,60 @@
 
 Курсовой проект Давыдова Егора Михайловича, группа БИСТ-24-ПО-2. Дисциплина — «Оптимизация клиент-серверных приложений». Персональный префикс: `egor_davydov`.
 
-Репозиторий проекта: <https://github.com/POKAPOJILOY/egor-davydov-support-tickets>.
+Репозиторий: <https://github.com/POKAPOJILOY/egor-davydov-support-tickets>.
 
-Готовая пояснительная записка: [DOCX](<docs/Курсовая работа. Заявки в службу поддержки. Давыдов Егор Михайлович.docx>). Сценарий нагрузочного испытания: [load/k6.js](load/k6.js).
+Пояснительная записка: [DOCX](<docs/Курсовая работа. Заявки в службу поддержки. Давыдов Егор Михайлович.docx>). Сценарий нагрузочного испытания: [load/k6.js](load/k6.js). Подтверждения измерений и испытаний: [evidence/](evidence/).
 
-## Получение проекта
+## 1. Назначение и возможности
+
+Сервис предназначен для учёта обращений в службу поддержки:
+
+- роль `user` видит и комментирует только собственные заявки;
+- роль `support` видит все заявки, отвечает, меняет статусы и открывает сводку;
+- реализованы поиск, фильтры, сортировка и пагинация списка, карточка с перепиской и создание заявки;
+- для категории задаётся норматив первого ответа; сводка считает открытые заявки и нарушения срока;
+- первый комментарий сотрудника фиксирует `first_response_at`; закрытую заявку нельзя комментировать; повторное закрытие не создаёт второе событие;
+- сводка имеет исходный алгоритм `naive` и оптимизированный `grouped`;
+- уведомления отправляются синхронно через SMTP либо через RabbitMQ и отдельный worker;
+- `notification_events` и уникальный `notification_receipts.event_id` обеспечивают постоянную идемпотентность: повторный `event_id` не создаёт второе письмо.
+
+## 2. Требования
+
+| Компонент | Проверенная версия |
+|---|---|
+| Python | 3.12.12 |
+| FastAPI / uvicorn | 0.116.1 / 0.35.0 |
+| SQLAlchemy / psycopg | 2.0.59 / 3.3.10 |
+| PostgreSQL | 15.20 |
+| RabbitMQ | 3.10.8 |
+| k6 | 0.54.0 |
+| py-spy | 0.4.4 |
+| SMTP-приёмник для проверки | aiosmtpd 1.4.6 |
+
+Для запуска через Compose нужны Docker и Docker Compose. Для локального запуска — Python 3.12, PostgreSQL 15 и, только в режиме очереди, RabbitMQ.
+
+Получение проекта:
 
 ```bash
 git clone https://github.com/POKAPOJILOY/egor-davydov-support-tickets.git
 cd egor-davydov-support-tickets
 ```
 
-## Что реализовано
+## 3. Установка и запуск
 
-- Роли `user` и `support`: автор видит только свои заявки, сотрудник — все.
-- Список с поиском, фильтрами, сортировкой и пагинацией; карточка с перепиской; создание заявки; смена статуса; сводка по категориям.
-- Норматив первого ответа и нарушения срока для открытых заявок.
-- bcrypt и подписанная `HttpOnly`-сессия.
-- Два взаимозаменяемых алгоритма сводки: исходный `naive` и оптимизированный `grouped`.
-- Дополнительные индексы списка, которые можно отключить для исходного эксперимента.
-- Синхронная SMTP-доставка или RabbitMQ + отдельный worker.
-- Постоянные `notification_events` и `notification_receipts`: повторный `event_id` не создаёт второе письмо.
-- 35 автоматических тестов, k6, py-spy и сырые результаты в `evidence/`.
-
-## Быстрый запуск в Docker
-
-Нужны Docker и Docker Compose. Команды выполняются из корня репозитория.
+### Docker Compose
 
 ```bash
 docker compose up --build -d
 docker compose run --rm app python -m support.seed --dataset work --reset
 ```
 
-Открыть `http://localhost:8000`. Учётные записи после наполнения:
+Открыть `http://localhost:8000`. После наполнения доступны учётные записи:
 
 - сотрудник: `demo` / `demo12345`;
 - пользователь: `user` / `user12345`.
 
 Swagger: `http://localhost:8000/docs`. RabbitMQ Management: `http://localhost:15672` (`egor_davydov` / `egor_davydov_mq`).
-
-`--reset` удаляет данные только в выделенной учебной базе. Не используйте эту команду для базы с нужными данными. Пароли и секрет в Compose предназначены только для локального учебного стенда.
 
 Для малого набора:
 
@@ -55,139 +69,185 @@ docker compose run --rm app python -m support.seed --dataset small --reset
 docker compose down
 ```
 
-## Локальный запуск без Docker
+`--reset` удаляет данные в указанной базе. Его можно применять только к выделенной учебной базе. Пароли и секреты из Compose и примеров предназначены исключительно для локального стенда.
 
-Нужны Python 3.12, PostgreSQL 15 и RabbitMQ 3.10. Создайте отдельную базу и виртуальное окружение, затем:
+### Локальный запуск
+
+Создайте отдельные базы `egor_davydov_support` и `egor_davydov_test`, затем выполните из корня проекта:
 
 ```bash
 python -m pip install -r requirements.txt
 cp .env.example .env
-# Экспортируйте значения из .env в среду или загрузите их своим способом.
+# Загрузите значения .env в среду способом вашей ОС.
 python -m support.seed --dataset small --reset
-python -m uvicorn support.main:app --host 127.0.0.1 --port 8000
+python -m uvicorn support.main:app --host 127.0.0.1 --port 8000 --workers 1
 ```
 
-Во втором терминале для режима очереди:
+Приложение использует схему PostgreSQL `egor_davydov`, а не `public`. Схема создаётся автоматически; имя проверяется как безопасный PostgreSQL-идентификатор.
+
+Во втором терминале для `NOTIFICATION_MODE=queue`:
 
 ```bash
 python -m support.worker
 ```
 
-Для локального SMTP-приёмника доказательств:
+Локальный SMTP-приёмник для доказательств:
 
 ```bash
 python scripts/smtp_sink.py
 ```
 
-По умолчанию он слушает `127.0.0.1:25025` и сохраняет настоящие `.eml` и JSON в `evidence/mailbox/`.
+Он слушает `127.0.0.1:25025` и сохраняет фактические `.eml` и JSON в `evidence/mailbox/`.
 
-## Переменные окружения
+## 4. Переменные окружения
 
-Основные настройки приведены в `.env.example`.
+Пример без производственных секретов находится в `.env.example`.
 
-| Переменная | Назначение |
-|---|---|
-| `DATABASE_URL` | Строка подключения SQLAlchemy к PostgreSQL. |
-| `SESSION_SECRET` | Секрет подписи сессионной cookie; для развёртывания заменить на случайное значение. |
-| `SESSION_COOKIE` | Имя сессионной cookie, по умолчанию `egor_davydov_session`. |
-| `SUMMARY_STRATEGY` | Алгоритм сводки: `naive` или `grouped`. |
-| `ENABLE_OPTIMIZED_INDEXES` | Создание дополнительных индексов при запуске: `1` или `0`. |
-| `NOTIFICATION_MODE` | Доставка уведомлений: `sync` или `queue`. |
-| `RABBITMQ_URL`, `QUEUE_NAME` | Подключение к RabbitMQ и имя постоянной очереди. |
-| `SMTP_HOST`, `SMTP_PORT`, `MAIL_FROM` | Параметры SMTP и адрес отправителя. |
-| `EVIDENCE_DIR` | Каталог сохранения писем и результатов проверок. |
-| `ECHO_SQL` | Вывод SQL в журнал: `1` или `0`. |
-| `TEST_DATABASE_URL` | Отдельная база для автоматических тестов. |
+| Переменная | Пример / значение по умолчанию | Назначение |
+|---|---|---|
+| `DATABASE_URL` | `postgresql+psycopg://egor_davydov:changeme@127.0.0.1:5432/egor_davydov_support` | Подключение SQLAlchemy к PostgreSQL. |
+| `DATABASE_SCHEMA` | `egor_davydov` | Отдельная схема проекта; строчный безопасный идентификатор. |
+| `SESSION_SECRET` | `replace_with_a_long_random_value` | Подпись сессионной cookie; заменить на случайное значение. |
+| `SESSION_COOKIE` | `egor_davydov_session` | Имя сессионной cookie. |
+| `SUMMARY_STRATEGY` | `grouped` или `naive` | Алгоритм сводки. |
+| `ENABLE_OPTIMIZED_INDEXES` | `1` или `0` | Создание двух дополнительных индексов при запуске. |
+| `NOTIFICATION_MODE` | `sync` или `queue` | Синхронный SMTP либо RabbitMQ. |
+| `RABBITMQ_URL` | `amqp://egor_davydov:egor_davydov_mq@127.0.0.1:5672/egor_davydov` | Подключение к локальному брокеру. |
+| `QUEUE_NAME` | `egor_davydov.notifications` | Имя durable-очереди. |
+| `SMTP_HOST`, `SMTP_PORT` | `127.0.0.1`, `25025` | Параметры SMTP. |
+| `MAIL_FROM` | `support@egor-davydov.local` | Адрес отправителя. |
+| `EVIDENCE_DIR` | `./evidence` | Каталог писем и результатов проверок. |
+| `ECHO_SQL` | `0` | SQL-лог SQLAlchemy; для итоговых замеров выключен. |
+| `TEST_DATABASE_URL` | `postgresql+psycopg://egor_davydov@127.0.0.1:55432/egor_davydov_test` | Отдельная база автоматических тестов. |
 
-## Контракт REST API
+Для операционного access-log uvicorn используйте надёжный локальный диск. В ходе работы запись журнала на FUSE-хранилище вызывала `OSError: [Errno 5] Input/output error` и искажала задержки; итоговые серии выполнены с журналом на локальном `/tmp`.
 
-| Метод и путь | Назначение |
-|---|---|
-| `POST /api/auth/login` | Вход по логину и паролю. |
-| `POST /api/auth/logout` | Выход и удаление сессии. |
-| `GET /api/auth/me` | Текущий пользователь. |
-| `GET /api/categories` | Список категорий и нормативов ответа. |
-| `GET /api/tickets` | Список с поиском, фильтрами, сортировкой и пагинацией. |
-| `POST /api/tickets` | Создание заявки. |
-| `GET /api/tickets/{ticket_id}` | Карточка заявки и комментарии. |
-| `POST /api/tickets/{ticket_id}/comments` | Добавление комментария. |
-| `PATCH /api/tickets/{ticket_id}/status` | Изменение статуса сотрудником поддержки. |
-| `GET /api/summary` | Сводка открытых заявок и нарушений по категориям. |
-| `GET /api/health` | Проверка приложения и подключения к базе. |
+## 5. Проверка работоспособности
 
-Параметры запросов и схемы ответов доступны в Swagger по адресу `/docs` после запуска.
+После запуска:
 
-## Тесты
+```bash
+curl -i http://127.0.0.1:8000/api/health
+curl -i -c /tmp/egor_cookies.txt \
+  -H 'Content-Type: application/json' \
+  -d '{"username":"demo","password":"demo12345"}' \
+  http://127.0.0.1:8000/api/auth/login
+curl -i -b /tmp/egor_cookies.txt http://127.0.0.1:8000/api/summary
+```
 
-Тесты используют отдельную базу. По умолчанию это `egor_davydov_test` на `127.0.0.1:55432`; для другого стенда задайте `TEST_DATABASE_URL`.
+Ожидается `200` от health и login, затем `200` и массив из десяти строк сводки на рабочем наборе. Health возвращает активные `summary_strategy` и `notification_mode`.
+
+Автоматические тесты используют отдельную базу. Перед каждым тестом в ней пересоздаются таблицы схемы `egor_davydov`; отдельная схема на каждый тест не создаётся.
 
 ```bash
 TEST_DATABASE_URL='postgresql+psycopg://egor_davydov@127.0.0.1:55432/egor_davydov_test' python -m pytest -q
 ```
 
-Фактический итоговый прогон: **35 passed in 33.45s**. Полный вывод: `evidence/pytest.txt`.
+Итоговый подтверждённый прогон: **35 passed in 35.21s**; полный вывод — `evidence/pytest.txt`.
 
-## Воспроизведение эксперимента
+## 6. Контракт REST API
 
-Все команды ниже предполагают запущенное приложение на `127.0.0.1:8000` и рабочее наполнение. Сырые выборки не удаляются из JSON.
+Все запросы, кроме login, logout и health, требуют сессионную cookie. Ответы и ошибки используют JSON; `204` возвращается без тела.
 
-### 1. Исходная схема и алгоритм
+| Метод и путь | Параметры | Успешный ответ | Основные ошибки |
+|---|---|---|---|
+| `POST /api/auth/login` | JSON: `username` 1–80, `password` 1–200 | `200 UserOut`; устанавливает `HttpOnly`-cookie | `401` неверные учётные данные; `422` схема |
+| `POST /api/auth/logout` | Нет | `204`, удаляет cookie | Обычно нет |
+| `GET /api/auth/me` | Сессия | `200 UserOut`: `id`, `username`, `email`, `full_name`, `role` | `401` |
+| `GET /api/categories` | Сессия | `200 CategoryOut[]`: `id`, `name`, `response_minutes` | `401` |
+| `GET /api/tickets` | Query: `page` ≥ 1, `page_size` 1–100, `status=new/in_work/closed`, `category_id` > 0, `q` ≤ 200 | `200 TicketListOut`: `items`, `total`, `page`, `page_size`, `pages` | `401`, `422` |
+| `POST /api/tickets` | JSON: `title` 3–200, `description` 10–10000, `category_id` > 0 | `201 TicketDetail` | `401`, `422`, в том числе несуществующая категория |
+| `GET /api/tickets/{ticket_id}` | Целочисленный `ticket_id`; сессия | `200 TicketDetail` с комментариями | `401`, `403` чужая заявка, `404`, `422` |
+| `POST /api/tickets/{ticket_id}/comments` | `ticket_id`; JSON: `body` 2–5000 | `201 CommentOut` | `401`, `403`, `404`, `409` закрыта, `422` |
+| `PATCH /api/tickets/{ticket_id}/status` | `ticket_id`; JSON: `status=new/in_work/closed`; только support | `200 TicketDetail` | `401`, `403`, `404`, `409` запрещённый переход, `422`; `503` при ошибке публикации queue |
+| `GET /api/summary` | Только support | `200 SummaryItem[]`: категория, норматив, `open_count`, `violated_count` | `401`, `403` |
+| `GET /api/health` | Нет | `200 HealthOut`: состояние, СУБД, режимы, соединения | `500` при недоступной БД |
 
-Остановите текущее приложение, задайте `SUMMARY_STRATEGY=naive`, `ENABLE_OPTIMIZED_INDEXES=0`, затем:
+Полные JSON-схемы доступны в Swagger `/docs` после запуска.
+
+## Воспроизведение измерений
+
+Все команды выполняются из корня репозитория. Для HTTP-замеров приложение должно работать на `127.0.0.1:8000`. В JSON сохраняются сырые `samples_ms`, коды ответов, версия коммита и сведения о стенде.
+
+### Наполнение и одиночные замеры
 
 ```bash
-python scripts/sql_experiment.py --stage before --repetitions 20
-python scripts/measure_initial.py --label work_naive_clean --repetitions 20
+python -m support.seed --dataset small --reset
+python scripts/measure_contract.py --label repro_small_naive --repetitions 20
 ```
 
-`--stage before` удаляет оба дополнительных индекса и оставляет только первичный ключ `tickets`. Это важно для чистого сравнения.
+Для рабочего набора до оптимизации остановите приложение, задайте `SUMMARY_STRATEGY=naive`, `ENABLE_OPTIMIZED_INDEXES=0` и `NOTIFICATION_MODE=sync`, затем:
 
-### 2. Группировка и индексы
+```bash
+python -m support.seed --dataset work --reset
+python scripts/sql_experiment.py --stage before --repetitions 20
+python scripts/measure_contract.py --label repro_work_naive --repetitions 20
+python scripts/db_breakdown.py --label repro_work_naive --strategy naive --repetitions 20
+```
+
+Для итогового состояния восстановите рабочее наполнение, задайте `SUMMARY_STRATEGY=grouped`, `ENABLE_OPTIMIZED_INDEXES=1`, перезапустите приложение и выполните:
 
 ```bash
 python scripts/sql_experiment.py --stage grouped --repetitions 20
 python scripts/sql_experiment.py --stage after --repetitions 20
+python scripts/measure_contract.py --label repro_work_optimized --repetitions 20
+python scripts/db_breakdown.py --label repro_work_optimized --strategy grouped --repetitions 20
 ```
 
-Перезапустите приложение с `SUMMARY_STRATEGY=grouped` и `ENABLE_OPTIMIZED_INDEXES=1`, затем:
+Три стадии `before`, `grouped`, `after` для непосредственного сравнения SQL нужно выполнять подряд на одном свежем наполнении. `measure_contract.py` добавляет по 23 заявки и комментария (3 прогрева и 20 измерений), поэтому после него набор уже не побайтово равен исходному.
 
-```bash
-python scripts/measure_initial.py --label work_optimized_final --repetitions 20
-```
+### Нагрузка k6
 
-Частичный индекс `ix_tickets_open_summary` проверялся, но не включён: при большой доле открытых строк PostgreSQL выбирал последовательное сканирование. В окончательной версии оставлены `ix_tickets_created_id` и `ix_tickets_status_created`.
-
-### 3. Нагрузка k6
-
-Установите k6 0.54.0. Для мониторинга передайте PID приложения и основного процесса PostgreSQL:
+Перед **каждым сценарием** восстановите рабочее наполнение, чтобы записи предыдущего сценария не меняли условия. Приложение и его access-log должны работать стабильно; мониторинг требует PID приложения и основного процесса PostgreSQL.
 
 ```bash
 export DATABASE_URL='postgresql+psycopg://egor_davydov@127.0.0.1:55432/egor_davydov_support'
-python scripts/run_k6.py --label optimized --profile mixed \
-  --rates 1 2 4 8 16 32 64 --duration 30s --max-ticket-id 60000 \
+python scripts/run_k6.py --label repro_baseline --profile mixed \
+  --rates 1 2 --duration 30s --max-ticket-id 60000 \
   --app-pid APP_PID --postgres-pid POSTGRES_PID --stop-on-fail
-python scripts/run_k6.py --label optimized --profile heavy \
+python scripts/run_k6.py --label repro_optimized --profile mixed \
   --rates 1 2 4 8 16 32 64 128 --duration 30s --max-ticket-id 60000 \
-  --app-pid APP_PID --postgres-pid POSTGRES_PID --stop-on-fail
+  --app-pid APP_PID --postgres-pid POSTGRES_PID
+python scripts/run_k6.py --label repro_optimized --profile heavy \
+  --rates 1 2 4 8 16 32 64 128 --duration 30s --max-ticket-id 60000 \
+  --app-pid APP_PID --postgres-pid POSTGRES_PID
 ```
 
-В пороговую метрику `load_http_duration` входят только рабочие запросы; вход в `setup()` не искажает p95. Критерий: p95 < 500 мс, неожиданные ошибки < 1 %, `dropped_iterations = 0`.
+Смешанный профиль: список 30 %, карточка 18 %, комментарий 12 %, создание 10 %, статус 8 %, сводка 7 %, категории 5 %, `/auth/me` 5 %, health 5 %. Heavy состоит только из сводки. Каждая ступень длится 30 секунд; login выполняется в `setup()` и не входит в `load_http_duration`.
 
-### 4. Очередь и SMTP
+Ступень пройдена только при одновременном выполнении: p95 < 500 мс, `unexpected_errors < 1 %`, `dropped_iterations = 0`, код k6 = 0. `run_k6.py` также сохраняет фактическую частоту и ресурсы. RSS PostgreSQL суммируется по процессам и является верхней оценкой из-за shared memory; редкие снимки `active=0` не доказывают отсутствие активности между ними.
 
-Для синхронной серии запустите приложение с `NOTIFICATION_MODE=sync`:
+### Профилирование
+
+```bash
+py-spy record --rate 50 --duration 45 --format flamegraph \
+  --output evidence/profile_repro.svg -- \
+  python -m uvicorn support.main:app --host 127.0.0.1 --port 8001 --workers 1
+```
+
+Во время записи запустите heavy-профиль на порт 8001. Итоговый исходный профиль `evidence/profile_final_baseline.svg`: 50 Гц, 45 секунд, 843 снимка, 0 ошибок.
+
+### RabbitMQ и SMTP
+
+Для синхронной серии задайте `NOTIFICATION_MODE=sync`:
 
 ```bash
 python scripts/queue_experiment.py --stage sync --count 5
 ```
 
-Переключитесь на `NOTIFICATION_MODE=queue`, остановите worker:
+Для `NOTIFICATION_MODE=queue` остановите worker и выполните:
 
 ```bash
 python scripts/queue_experiment.py --stage accumulate --count 5
 ```
 
-Запустите worker и выполните:
+Запустите worker:
+
+```bash
+python -m support.worker
+```
+
+В другом терминале:
 
 ```bash
 python scripts/queue_experiment.py --stage drain
@@ -195,46 +255,50 @@ python scripts/queue_experiment.py --stage queue_live --count 5
 python scripts/queue_experiment.py --stage duplicate
 ```
 
-Проверяются реальные SMTP-файлы, глубина очереди, `delivery_count`, единственная квитанция и неизменный `Message-ID` при повторной публикации.
+Проверяются фактические `.eml`, глубина очереди, `delivery_count`, единственная квитанция и неизменный `Message-ID`.
 
-### 5. Профилирование
+## Подтверждённые итоговые результаты
 
-Пример для отдельного процесса на порту 8001:
+Стенд: 2 логических CPU, 3,8 GiB RAM, Python 3.12.12, PostgreSQL 15.20, один uvicorn worker, JIT PostgreSQL отключён. Основные серии относятся к коммиту `87095683e9f87b872a3bfe6e3ef3316769938ca9`; последующие правки документации не меняют алгоритмы. Время в JSON указано в UTC.
 
-```bash
-py-spy record --rate 50 --duration 45 --format flamegraph \
-  --output evidence/profile_naive_50.svg -- \
-  python -m uvicorn support.main:app --host 127.0.0.1 --port 8001 --workers 1
-```
-
-Во время записи запустите heavy-профиль k6. Итоговый профиль: 50 Гц, 45 секунд, 1069 снимков, 0 ошибок чтения, без предупреждений об отставании.
-
-## Фактические результаты
-
-Локальный стенд: Python 3.12, PostgreSQL 15.20, RabbitMQ 3.10.8, k6 0.54.0; один процесс uvicorn. Данные получены 15–16 декабря 2026 года. Время в JSON указано в UTC.
-
-| Операция | До: p50 / p95, мс | После: p50 / p95, мс |
+| Операция | До: p50 / p95 / max, мс | После: p50 / p95 / max, мс |
 |---|---:|---:|
-| Список заявок | 39,04 / 44,01 | 7,74 / 9,38 |
-| Карточка | 20,34 / 22,38 | 19,46 / 20,60 |
-| Сводка | 599,15 / 633,76 | 21,07 / 23,08 |
+| Список заявок | 38,90 / 42,20 / 45,38 | 9,48 / 10,81 / 11,90 |
+| Карточка | 19,28 / 21,89 / 24,97 | 16,20 / 21,60 / 22,05 |
+| Сводка | 498,85 / 526,99 / 532,72 | 23,12 / 24,67 / 25,63 |
+| Создание заявки | 20,20 / 22,30 / 22,89 | 17,17 / 20,28 / 24,70 |
+| Комментарий | 20,23 / 22,63 / 26,70 | 22,16 / 27,54 / 27,98 |
+| Смена статуса | 35,65 / 38,25 / 41,89 | 37,37 / 40,25 / 40,61 |
+
+Комментарий и статус в этой серии не ускорились: оптимизация не была равномерной. Login остаётся около 234 мс из-за bcrypt и намеренно не включён в нагрузочный p95.
+
+Прямой SQL-эксперимент на одном свежем наборе:
+
+| Состояние | SQL-запросов | p50, мс | p95, мс | max, мс |
+|---|---:|---:|---:|---:|
+| До: naive, только PK | 21 | 465,89 | 493,78 | 513,23 |
+| Grouped без новых индексов | 1 | 13,20 | 14,61 | 20,28 |
+| Grouped + два составных индекса | 1 | 13,10 | 14,28 | 14,42 |
 
 | Профиль | До оптимизации | После оптимизации |
 |---|---|---|
-| Смешанный | Уже 1 зап./с: p95 = 614,15 мс, порог не пройден | 32 зап./с: p95 = 23,44 мс, 961 запрос, 0 ошибок, 0 пропусков |
-| Только сводка | Уже 1 зап./с: p95 = 631,25 мс, порог не пройден | 64 зап./с: p95 = 30,94 мс, 1920 запросов, 0 ошибок, 0 пропусков |
+| Смешанный | 1 зап./с пройден: p95 = 339,79 мс; 2 не пройден: p95 = 605,52 мс | 64 пройден: 1920 запросов, p95 = 65,59 мс, 0 ошибок и пропусков; 128 не пройден |
+| Только сводка | Уже 1 не пройден: p95 = 540,88 мс | 64 пройден: 1919 запросов, p95 = 28,75 мс, 0 ошибок и пропусков; 128 не пройден |
 
-В расширенной серии смешанный профиль на 64 зап./с оказался нестабильным (21 пропущенная итерация), поэтому устойчивым пределом принят 32 зап./с. Heavy на 128 зап./с не прошёл: p95 = 30 759,52 мс, доля неожиданных ошибок 10,79 %, 3278 пропусков. Эти неудачные ступени также сохранены и не скрываются.
+На 128 mixed: p95 = 890,39 мс, 3327 пропусков; на 128 heavy: p95 = 752,20 мс, 3177 пропусков. Неожиданных HTTP-ответов в итоговых сериях не было. Отказы вызваны p95 и/или пропущенными итерациями.
 
-Очередь в малой серии не дала формального выигрыша по медиане HTTP (58,44 мс синхронно против 59,09 мс при работающем worker): публикация в RabbitMQ сама требует времени. Её подтверждённое преимущество — разделение сохранения статуса и SMTP-доставки: при остановленном worker накопились 5 сообщений, после запуска все 5 были обработаны, очередь стала пустой. Повторный `event_id` изменил `delivery_count` с 1 до 2, но оставил одну квитанцию и прежний `Message-ID`.
+Дополнительный опыт с двумя workers на mixed 128 не улучшил результат: p95 = 1720,64 мс, 2883 пропуска, фактическая частота 21,72 зап./с. Поэтому ограничение нельзя объяснять только одним процессом приложения. На heavy 64 PostgreSQL в среднем использовал 103,19 % одного ядра, что указывает на базу как вероятный ограничитель, но не доказывает единственную причину излома на 128.
 
-## Структура
+Очередь в малой серии не дала выигрыша по медиане HTTP: 58,44 мс синхронно против 59,09 мс при работающем worker. Подтверждённый эффект — разделение сохранения статуса и SMTP-доставки: при остановленном worker накопились 5 сообщений, после запуска все 5 обработаны, очередь стала пустой. Повторный `event_id` изменил `delivery_count` с 1 до 2, но оставил одну квитанцию и прежний `Message-ID`.
 
-- `support/` — приложение, бизнес-правила, модели, шаблоны и worker.
-- `tests/` — 35 модульных и контрактных тестов.
-- `scripts/` — наполнение, HTTP-замеры, SQL, k6, SMTP и очередь.
-- `load/k6.js` — смешанный и heavy-профили.
-- `migrations/` — окончательные индексы.
+## Структура репозитория
+
+- `support/` — приложение, бизнес-правила, модели, шаблоны и worker;
+- `tests/` — 35 модульных и контрактных тестов;
+- `scripts/` — HTTP-замеры, разложение времени, SQL, k6, SMTP и очередь;
+- `load/k6.js` — смешанный и heavy-профили;
+- `migrations/` — схема и окончательные индексы;
+- `docs/` — пояснительная записка;
 - `evidence/` — сырые JSON, журналы, планы, профили и снимки интерфейса.
 
-Все заявленные числа можно проверить по соответствующим JSON в `evidence/`; для отчёта используются `*_clean`, `*_final`, `queue_*.json`, `summary_equivalence.json` и `pyspy50.log`.
+Для итогового отчёта используются `contract_final_*.json`, `db_breakdown_final_*.json`, `sql_before/grouped/after.json`, `load_suite_baseline_local_log_*.json`, `load_suite_final_local_log_*.json`, `load_suite_tuning_workers2_mixed.json`, `profile_final_baseline.svg`, `summary_equivalence.json`, `queue_*.json` и `pytest.txt`. Диагностические серии сохранены отдельно и не смешиваются с итоговыми.

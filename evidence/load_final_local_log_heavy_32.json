@@ -1,0 +1,595 @@
+{
+  "label": "final_local_log",
+  "profile": "heavy",
+  "rate_requests_per_second": 32,
+  "duration": "30s",
+  "wall_time_seconds": 30.667195171999992,
+  "exit_code": 0,
+  "measured_at": "2026-12-15T18:20:38.844482+00:00",
+  "code_commit": "87095683e9f87b872a3bfe6e3ef3316769938ca9",
+  "requests": 960,
+  "actual_requests_per_second": 31.739033386780083,
+  "p50_ms": 20.797379,
+  "p95_ms": 23.01014845,
+  "max_ms": 28.942949,
+  "unexpected_error_rate": 0,
+  "dropped_iterations": 0,
+  "resources": {
+    "samples": [
+      {
+        "at": "2026-12-15T18:20:08.176597+00:00",
+        "app_cpu_percent": 0.0,
+        "app_memory_rss_bytes": 79134720,
+        "postgres_cpu_percent": 0.0,
+        "postgres_memory_rss_bytes": 170012672,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:08.681350+00:00",
+        "app_cpu_percent": 49.5,
+        "app_memory_rss_bytes": 79298560,
+        "postgres_cpu_percent": 9.9,
+        "postgres_memory_rss_bytes": 177242112,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:09.184860+00:00",
+        "app_cpu_percent": 9.9,
+        "app_memory_rss_bytes": 79298560,
+        "postgres_cpu_percent": 55.6,
+        "postgres_memory_rss_bytes": 176435200,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:09.688254+00:00",
+        "app_cpu_percent": 11.9,
+        "app_memory_rss_bytes": 79298560,
+        "postgres_cpu_percent": 57.5,
+        "postgres_memory_rss_bytes": 176615424,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:10.192779+00:00",
+        "app_cpu_percent": 11.9,
+        "app_memory_rss_bytes": 79298560,
+        "postgres_cpu_percent": 55.0,
+        "postgres_memory_rss_bytes": 176877568,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:10.701198+00:00",
+        "app_cpu_percent": 11.8,
+        "app_memory_rss_bytes": 79298560,
+        "postgres_cpu_percent": 57.6,
+        "postgres_memory_rss_bytes": 177106944,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:11.204656+00:00",
+        "app_cpu_percent": 11.9,
+        "app_memory_rss_bytes": 79298560,
+        "postgres_cpu_percent": 55.6,
+        "postgres_memory_rss_bytes": 177393664,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:11.707623+00:00",
+        "app_cpu_percent": 9.9,
+        "app_memory_rss_bytes": 79298560,
+        "postgres_cpu_percent": 57.7,
+        "postgres_memory_rss_bytes": 177655808,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:12.210604+00:00",
+        "app_cpu_percent": 11.9,
+        "app_memory_rss_bytes": 79302656,
+        "postgres_cpu_percent": 55.6,
+        "postgres_memory_rss_bytes": 177852416,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:12.713768+00:00",
+        "app_cpu_percent": 9.9,
+        "app_memory_rss_bytes": 79306752,
+        "postgres_cpu_percent": 57.6,
+        "postgres_memory_rss_bytes": 178049024,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:13.216859+00:00",
+        "app_cpu_percent": 9.9,
+        "app_memory_rss_bytes": 79306752,
+        "postgres_cpu_percent": 55.7,
+        "postgres_memory_rss_bytes": 178311168,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:13.719817+00:00",
+        "app_cpu_percent": 11.9,
+        "app_memory_rss_bytes": 79306752,
+        "postgres_cpu_percent": 57.6,
+        "postgres_memory_rss_bytes": 178511872,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:14.223008+00:00",
+        "app_cpu_percent": 7.9,
+        "app_memory_rss_bytes": 79306752,
+        "postgres_cpu_percent": 55.3,
+        "postgres_memory_rss_bytes": 178708480,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:14.729319+00:00",
+        "app_cpu_percent": 9.9,
+        "app_memory_rss_bytes": 79306752,
+        "postgres_cpu_percent": 55.7,
+        "postgres_memory_rss_bytes": 178839552,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:15.232291+00:00",
+        "app_cpu_percent": 9.9,
+        "app_memory_rss_bytes": 79306752,
+        "postgres_cpu_percent": 55.7,
+        "postgres_memory_rss_bytes": 179036160,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:15.735368+00:00",
+        "app_cpu_percent": 9.9,
+        "app_memory_rss_bytes": 79306752,
+        "postgres_cpu_percent": 55.6,
+        "postgres_memory_rss_bytes": 179167232,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:16.238940+00:00",
+        "app_cpu_percent": 9.9,
+        "app_memory_rss_bytes": 79306752,
+        "postgres_cpu_percent": 57.6,
+        "postgres_memory_rss_bytes": 178999296,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:16.741879+00:00",
+        "app_cpu_percent": 11.9,
+        "app_memory_rss_bytes": 79306752,
+        "postgres_cpu_percent": 55.7,
+        "postgres_memory_rss_bytes": 179195904,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:17.244835+00:00",
+        "app_cpu_percent": 8.0,
+        "app_memory_rss_bytes": 79306752,
+        "postgres_cpu_percent": 55.7,
+        "postgres_memory_rss_bytes": 179326976,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:17.747834+00:00",
+        "app_cpu_percent": 9.9,
+        "app_memory_rss_bytes": 79306752,
+        "postgres_cpu_percent": 53.7,
+        "postgres_memory_rss_bytes": 179458048,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:18.250746+00:00",
+        "app_cpu_percent": 9.9,
+        "app_memory_rss_bytes": 79306752,
+        "postgres_cpu_percent": 55.7,
+        "postgres_memory_rss_bytes": 176955392,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:18.753708+00:00",
+        "app_cpu_percent": 9.9,
+        "app_memory_rss_bytes": 79310848,
+        "postgres_cpu_percent": 55.7,
+        "postgres_memory_rss_bytes": 177086464,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:19.256666+00:00",
+        "app_cpu_percent": 8.0,
+        "app_memory_rss_bytes": 79310848,
+        "postgres_cpu_percent": 53.7,
+        "postgres_memory_rss_bytes": 177217536,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:19.759587+00:00",
+        "app_cpu_percent": 9.9,
+        "app_memory_rss_bytes": 79310848,
+        "postgres_cpu_percent": 55.7,
+        "postgres_memory_rss_bytes": 177418240,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:20.262529+00:00",
+        "app_cpu_percent": 9.9,
+        "app_memory_rss_bytes": 79310848,
+        "postgres_cpu_percent": 55.7,
+        "postgres_memory_rss_bytes": 177549312,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:20.765482+00:00",
+        "app_cpu_percent": 11.9,
+        "app_memory_rss_bytes": 79310848,
+        "postgres_cpu_percent": 55.6,
+        "postgres_memory_rss_bytes": 177745920,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:21.269447+00:00",
+        "app_cpu_percent": 7.9,
+        "app_memory_rss_bytes": 79310848,
+        "postgres_cpu_percent": 59.6,
+        "postgres_memory_rss_bytes": 177876992,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:21.772598+00:00",
+        "app_cpu_percent": 11.9,
+        "app_memory_rss_bytes": 79310848,
+        "postgres_cpu_percent": 55.7,
+        "postgres_memory_rss_bytes": 178008064,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:22.275887+00:00",
+        "app_cpu_percent": 11.9,
+        "app_memory_rss_bytes": 79310848,
+        "postgres_cpu_percent": 55.6,
+        "postgres_memory_rss_bytes": 178233344,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:22.778917+00:00",
+        "app_cpu_percent": 11.9,
+        "app_memory_rss_bytes": 79310848,
+        "postgres_cpu_percent": 55.7,
+        "postgres_memory_rss_bytes": 178360320,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:23.281960+00:00",
+        "app_cpu_percent": 11.9,
+        "app_memory_rss_bytes": 79310848,
+        "postgres_cpu_percent": 57.6,
+        "postgres_memory_rss_bytes": 178491392,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:23.785239+00:00",
+        "app_cpu_percent": 13.9,
+        "app_memory_rss_bytes": 79310848,
+        "postgres_cpu_percent": 55.7,
+        "postgres_memory_rss_bytes": 178688000,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:24.288287+00:00",
+        "app_cpu_percent": 9.9,
+        "app_memory_rss_bytes": 79310848,
+        "postgres_cpu_percent": 55.7,
+        "postgres_memory_rss_bytes": 178814976,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:24.791240+00:00",
+        "app_cpu_percent": 11.9,
+        "app_memory_rss_bytes": 79310848,
+        "postgres_cpu_percent": 57.6,
+        "postgres_memory_rss_bytes": 178946048,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:25.294310+00:00",
+        "app_cpu_percent": 9.9,
+        "app_memory_rss_bytes": 79310848,
+        "postgres_cpu_percent": 53.7,
+        "postgres_memory_rss_bytes": 179142656,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:25.797258+00:00",
+        "app_cpu_percent": 9.9,
+        "app_memory_rss_bytes": 79310848,
+        "postgres_cpu_percent": 55.7,
+        "postgres_memory_rss_bytes": 179273728,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:26.300240+00:00",
+        "app_cpu_percent": 9.9,
+        "app_memory_rss_bytes": 79310848,
+        "postgres_cpu_percent": 55.7,
+        "postgres_memory_rss_bytes": 179470336,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:26.803148+00:00",
+        "app_cpu_percent": 9.9,
+        "app_memory_rss_bytes": 79310848,
+        "postgres_cpu_percent": 57.7,
+        "postgres_memory_rss_bytes": 179605504,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:27.307996+00:00",
+        "app_cpu_percent": 9.9,
+        "app_memory_rss_bytes": 79310848,
+        "postgres_cpu_percent": 55.5,
+        "postgres_memory_rss_bytes": 179736576,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:27.810969+00:00",
+        "app_cpu_percent": 9.9,
+        "app_memory_rss_bytes": 79310848,
+        "postgres_cpu_percent": 55.7,
+        "postgres_memory_rss_bytes": 179933184,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:28.313947+00:00",
+        "app_cpu_percent": 9.9,
+        "app_memory_rss_bytes": 79310848,
+        "postgres_cpu_percent": 53.7,
+        "postgres_memory_rss_bytes": 180064256,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:28.817109+00:00",
+        "app_cpu_percent": 9.9,
+        "app_memory_rss_bytes": 79310848,
+        "postgres_cpu_percent": 55.7,
+        "postgres_memory_rss_bytes": 180195328,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:29.320085+00:00",
+        "app_cpu_percent": 9.9,
+        "app_memory_rss_bytes": 79310848,
+        "postgres_cpu_percent": 57.7,
+        "postgres_memory_rss_bytes": 180391936,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:29.823083+00:00",
+        "app_cpu_percent": 9.9,
+        "app_memory_rss_bytes": 79310848,
+        "postgres_cpu_percent": 57.7,
+        "postgres_memory_rss_bytes": 180518912,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:30.326057+00:00",
+        "app_cpu_percent": 9.9,
+        "app_memory_rss_bytes": 79310848,
+        "postgres_cpu_percent": 55.7,
+        "postgres_memory_rss_bytes": 180649984,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:30.829133+00:00",
+        "app_cpu_percent": 8.0,
+        "app_memory_rss_bytes": 79310848,
+        "postgres_cpu_percent": 53.7,
+        "postgres_memory_rss_bytes": 180846592,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:31.332231+00:00",
+        "app_cpu_percent": 9.9,
+        "app_memory_rss_bytes": 79310848,
+        "postgres_cpu_percent": 55.7,
+        "postgres_memory_rss_bytes": 180977664,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:31.835255+00:00",
+        "app_cpu_percent": 8.0,
+        "app_memory_rss_bytes": 79298560,
+        "postgres_cpu_percent": 55.7,
+        "postgres_memory_rss_bytes": 180350976,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:32.338229+00:00",
+        "app_cpu_percent": 11.9,
+        "app_memory_rss_bytes": 79298560,
+        "postgres_cpu_percent": 55.7,
+        "postgres_memory_rss_bytes": 180547584,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:32.841158+00:00",
+        "app_cpu_percent": 9.9,
+        "app_memory_rss_bytes": 79298560,
+        "postgres_cpu_percent": 53.7,
+        "postgres_memory_rss_bytes": 180678656,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:33.344090+00:00",
+        "app_cpu_percent": 8.0,
+        "app_memory_rss_bytes": 79298560,
+        "postgres_cpu_percent": 55.7,
+        "postgres_memory_rss_bytes": 180879360,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:33.847009+00:00",
+        "app_cpu_percent": 11.9,
+        "app_memory_rss_bytes": 79298560,
+        "postgres_cpu_percent": 59.7,
+        "postgres_memory_rss_bytes": 181010432,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:34.349944+00:00",
+        "app_cpu_percent": 8.0,
+        "app_memory_rss_bytes": 79298560,
+        "postgres_cpu_percent": 53.7,
+        "postgres_memory_rss_bytes": 181137408,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:34.852908+00:00",
+        "app_cpu_percent": 9.9,
+        "app_memory_rss_bytes": 79298560,
+        "postgres_cpu_percent": 53.7,
+        "postgres_memory_rss_bytes": 181334016,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:35.356660+00:00",
+        "app_cpu_percent": 7.9,
+        "app_memory_rss_bytes": 79298560,
+        "postgres_cpu_percent": 53.6,
+        "postgres_memory_rss_bytes": 181465088,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:35.859709+00:00",
+        "app_cpu_percent": 9.9,
+        "app_memory_rss_bytes": 79298560,
+        "postgres_cpu_percent": 53.7,
+        "postgres_memory_rss_bytes": 181596160,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:36.362623+00:00",
+        "app_cpu_percent": 8.0,
+        "app_memory_rss_bytes": 79298560,
+        "postgres_cpu_percent": 55.7,
+        "postgres_memory_rss_bytes": 181792768,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:36.865592+00:00",
+        "app_cpu_percent": 9.9,
+        "app_memory_rss_bytes": 79298560,
+        "postgres_cpu_percent": 55.6,
+        "postgres_memory_rss_bytes": 181923840,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:37.369275+00:00",
+        "app_cpu_percent": 11.9,
+        "app_memory_rss_bytes": 79298560,
+        "postgres_cpu_percent": 55.7,
+        "postgres_memory_rss_bytes": 182120448,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:37.872317+00:00",
+        "app_cpu_percent": 13.9,
+        "app_memory_rss_bytes": 79302656,
+        "postgres_cpu_percent": 57.7,
+        "postgres_memory_rss_bytes": 182251520,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      },
+      {
+        "at": "2026-12-15T18:20:38.375363+00:00",
+        "app_cpu_percent": 11.9,
+        "app_memory_rss_bytes": 79302656,
+        "postgres_cpu_percent": 57.6,
+        "postgres_memory_rss_bytes": 182448128,
+        "total_database_connections": 1,
+        "active_database_connections": 0
+      }
+    ],
+    "app_cpu_percent": {
+      "mean": 10.757377049180327,
+      "max": 49.5
+    },
+    "postgres_cpu_percent": {
+      "mean": 54.21475409836066,
+      "max": 59.7
+    },
+    "app_memory_rss_bytes": {
+      "mean": 79302924.59016393,
+      "max": 79310848
+    },
+    "postgres_memory_rss_bytes": {
+      "mean": 179123451.80327868,
+      "max": 182448128
+    },
+    "total_database_connections": {
+      "mean": 1,
+      "max": 1
+    },
+    "active_database_connections": {
+      "mean": 0,
+      "max": 0
+    }
+  },
+  "passed": true
+}

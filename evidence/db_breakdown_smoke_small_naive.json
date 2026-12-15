@@ -1,0 +1,402 @@
+{
+  "label": "smoke_small_naive",
+  "strategy": "naive",
+  "code_commit": "4407bcc688da278cca539e77328c8f9626aad855",
+  "measured_at": "2026-12-15T17:43:39.906256+00:00",
+  "repetitions": 20,
+  "warmup": 3,
+  "operations": {
+    "ticket_list": {
+      "calls": [
+        {
+          "started": null,
+          "db_ms": 0.7155400000000001,
+          "queries": 3,
+          "total_ms": 2.05061,
+          "application_ms": 1.3350699999999998,
+          "response_rows": 20,
+          "control_value": 323
+        },
+        {
+          "started": null,
+          "db_ms": 0.68503,
+          "queries": 3,
+          "total_ms": 1.91018,
+          "application_ms": 1.22515,
+          "response_rows": 20,
+          "control_value": 323
+        },
+        {
+          "started": null,
+          "db_ms": 0.75864,
+          "queries": 3,
+          "total_ms": 1.94725,
+          "application_ms": 1.18861,
+          "response_rows": 20,
+          "control_value": 323
+        },
+        {
+          "started": null,
+          "db_ms": 0.73663,
+          "queries": 3,
+          "total_ms": 1.92372,
+          "application_ms": 1.18709,
+          "response_rows": 20,
+          "control_value": 323
+        },
+        {
+          "started": null,
+          "db_ms": 0.6561,
+          "queries": 3,
+          "total_ms": 1.80439,
+          "application_ms": 1.1482899999999998,
+          "response_rows": 20,
+          "control_value": 323
+        },
+        {
+          "started": null,
+          "db_ms": 0.6876599999999999,
+          "queries": 3,
+          "total_ms": 1.83593,
+          "application_ms": 1.1482700000000001,
+          "response_rows": 20,
+          "control_value": 323
+        },
+        {
+          "started": null,
+          "db_ms": 0.64874,
+          "queries": 3,
+          "total_ms": 1.775269,
+          "application_ms": 1.1265290000000001,
+          "response_rows": 20,
+          "control_value": 323
+        },
+        {
+          "started": null,
+          "db_ms": 0.7024300000000001,
+          "queries": 3,
+          "total_ms": 1.837149,
+          "application_ms": 1.1347189999999998,
+          "response_rows": 20,
+          "control_value": 323
+        },
+        {
+          "started": null,
+          "db_ms": 0.6570400000000001,
+          "queries": 3,
+          "total_ms": 1.75869,
+          "application_ms": 1.10165,
+          "response_rows": 20,
+          "control_value": 323
+        },
+        {
+          "started": null,
+          "db_ms": 0.62834,
+          "queries": 3,
+          "total_ms": 1.73473,
+          "application_ms": 1.1063900000000002,
+          "response_rows": 20,
+          "control_value": 323
+        },
+        {
+          "started": null,
+          "db_ms": 0.64347,
+          "queries": 3,
+          "total_ms": 1.72676,
+          "application_ms": 1.08329,
+          "response_rows": 20,
+          "control_value": 323
+        },
+        {
+          "started": null,
+          "db_ms": 0.6332599999999999,
+          "queries": 3,
+          "total_ms": 1.7457,
+          "application_ms": 1.11244,
+          "response_rows": 20,
+          "control_value": 323
+        },
+        {
+          "started": null,
+          "db_ms": 0.67662,
+          "queries": 3,
+          "total_ms": 1.89164,
+          "application_ms": 1.21502,
+          "response_rows": 20,
+          "control_value": 323
+        },
+        {
+          "started": null,
+          "db_ms": 0.66843,
+          "queries": 3,
+          "total_ms": 1.74924,
+          "application_ms": 1.08081,
+          "response_rows": 20,
+          "control_value": 323
+        },
+        {
+          "started": null,
+          "db_ms": 0.64713,
+          "queries": 3,
+          "total_ms": 1.714499,
+          "application_ms": 1.067369,
+          "response_rows": 20,
+          "control_value": 323
+        },
+        {
+          "started": null,
+          "db_ms": 0.637251,
+          "queries": 3,
+          "total_ms": 1.70824,
+          "application_ms": 1.070989,
+          "response_rows": 20,
+          "control_value": 323
+        },
+        {
+          "started": null,
+          "db_ms": 0.639999,
+          "queries": 3,
+          "total_ms": 1.76518,
+          "application_ms": 1.125181,
+          "response_rows": 20,
+          "control_value": 323
+        },
+        {
+          "started": null,
+          "db_ms": 0.625,
+          "queries": 3,
+          "total_ms": 1.68969,
+          "application_ms": 1.06469,
+          "response_rows": 20,
+          "control_value": 323
+        },
+        {
+          "started": null,
+          "db_ms": 0.6471899999999999,
+          "queries": 3,
+          "total_ms": 1.71268,
+          "application_ms": 1.06549,
+          "response_rows": 20,
+          "control_value": 323
+        },
+        {
+          "started": null,
+          "db_ms": 0.64073,
+          "queries": 3,
+          "total_ms": 1.69912,
+          "application_ms": 1.05839,
+          "response_rows": 20,
+          "control_value": 323
+        }
+      ],
+      "p50_total_ms": 1.761935,
+      "p50_database_ms": 0.65242,
+      "p50_application_ms": 1.1188105,
+      "p95_total_ms": 1.952418,
+      "max_total_ms": 2.05061,
+      "median_queries": 3.0,
+      "response_rows": [
+        20
+      ],
+      "control_values": [
+        323
+      ]
+    },
+    "category_summary": {
+      "calls": [
+        {
+          "started": null,
+          "db_ms": 1.4450800000000001,
+          "queries": 11,
+          "total_ms": 4.69882,
+          "application_ms": 3.2537400000000005,
+          "response_rows": 5,
+          "control_value": 156
+        },
+        {
+          "started": null,
+          "db_ms": 1.42168,
+          "queries": 11,
+          "total_ms": 4.66104,
+          "application_ms": 3.2393599999999996,
+          "response_rows": 5,
+          "control_value": 156
+        },
+        {
+          "started": null,
+          "db_ms": 1.411441,
+          "queries": 11,
+          "total_ms": 5.44261,
+          "application_ms": 4.031169,
+          "response_rows": 5,
+          "control_value": 156
+        },
+        {
+          "started": null,
+          "db_ms": 1.40938,
+          "queries": 11,
+          "total_ms": 4.60304,
+          "application_ms": 3.19366,
+          "response_rows": 5,
+          "control_value": 156
+        },
+        {
+          "started": null,
+          "db_ms": 1.897961,
+          "queries": 11,
+          "total_ms": 5.06638,
+          "application_ms": 3.1684189999999997,
+          "response_rows": 5,
+          "control_value": 156
+        },
+        {
+          "started": null,
+          "db_ms": 1.4794209999999999,
+          "queries": 11,
+          "total_ms": 4.70078,
+          "application_ms": 3.221359,
+          "response_rows": 5,
+          "control_value": 156
+        },
+        {
+          "started": null,
+          "db_ms": 1.5124199999999999,
+          "queries": 11,
+          "total_ms": 4.7182,
+          "application_ms": 3.2057800000000007,
+          "response_rows": 5,
+          "control_value": 156
+        },
+        {
+          "started": null,
+          "db_ms": 1.46305,
+          "queries": 11,
+          "total_ms": 4.65339,
+          "application_ms": 3.19034,
+          "response_rows": 5,
+          "control_value": 156
+        },
+        {
+          "started": null,
+          "db_ms": 1.492921,
+          "queries": 11,
+          "total_ms": 4.700769,
+          "application_ms": 3.2078480000000003,
+          "response_rows": 5,
+          "control_value": 156
+        },
+        {
+          "started": null,
+          "db_ms": 1.48449,
+          "queries": 11,
+          "total_ms": 4.72492,
+          "application_ms": 3.24043,
+          "response_rows": 5,
+          "control_value": 156
+        },
+        {
+          "started": null,
+          "db_ms": 1.49239,
+          "queries": 11,
+          "total_ms": 4.71338,
+          "application_ms": 3.2209899999999996,
+          "response_rows": 5,
+          "control_value": 156
+        },
+        {
+          "started": null,
+          "db_ms": 1.730038,
+          "queries": 11,
+          "total_ms": 4.93521,
+          "application_ms": 3.2051719999999997,
+          "response_rows": 5,
+          "control_value": 156
+        },
+        {
+          "started": null,
+          "db_ms": 2.685671,
+          "queries": 11,
+          "total_ms": 6.06472,
+          "application_ms": 3.379049,
+          "response_rows": 5,
+          "control_value": 156
+        },
+        {
+          "started": null,
+          "db_ms": 2.51751,
+          "queries": 11,
+          "total_ms": 6.51783,
+          "application_ms": 4.00032,
+          "response_rows": 5,
+          "control_value": 156
+        },
+        {
+          "started": null,
+          "db_ms": 1.7536249999999998,
+          "queries": 11,
+          "total_ms": 5.177089,
+          "application_ms": 3.423464,
+          "response_rows": 5,
+          "control_value": 156
+        },
+        {
+          "started": null,
+          "db_ms": 1.6343800000000002,
+          "queries": 11,
+          "total_ms": 4.90234,
+          "application_ms": 3.2679599999999995,
+          "response_rows": 5,
+          "control_value": 156
+        },
+        {
+          "started": null,
+          "db_ms": 1.41537,
+          "queries": 11,
+          "total_ms": 4.65455,
+          "application_ms": 3.23918,
+          "response_rows": 5,
+          "control_value": 156
+        },
+        {
+          "started": null,
+          "db_ms": 1.555381,
+          "queries": 11,
+          "total_ms": 4.754549,
+          "application_ms": 3.1991680000000002,
+          "response_rows": 5,
+          "control_value": 156
+        },
+        {
+          "started": null,
+          "db_ms": 1.559931,
+          "queries": 11,
+          "total_ms": 4.76248,
+          "application_ms": 3.2025490000000003,
+          "response_rows": 5,
+          "control_value": 156
+        },
+        {
+          "started": null,
+          "db_ms": 1.43085,
+          "queries": 11,
+          "total_ms": 4.60518,
+          "application_ms": 3.17433,
+          "response_rows": 5,
+          "control_value": 156
+        }
+      ],
+      "p50_total_ms": 4.72156,
+      "p50_database_ms": 1.4926555000000001,
+      "p50_application_ms": 3.2211745,
+      "p95_total_ms": 6.0873755,
+      "max_total_ms": 6.51783,
+      "median_queries": 11.0,
+      "response_rows": [
+        5
+      ],
+      "control_values": [
+        156
+      ]
+    }
+  }
+}

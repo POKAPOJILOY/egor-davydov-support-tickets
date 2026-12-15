@@ -1,0 +1,191 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: load/k6.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 300 max VUs, 30s max duration (incl. graceful stop):
+              * load: 2.00 iterations/s for 30s (maxVUs: 30-300, exec: heavy)
+
+
+running (01.0s), 001/030 VUs, 1 complete and 0 interrupted iterations
+load   [   2% ] 001/030 VUs  00.7s/30s  2.00 iters/s
+
+running (02.0s), 000/030 VUs, 4 complete and 0 interrupted iterations
+load   [   6% ] 000/030 VUs  01.7s/30s  2.00 iters/s
+
+running (03.0s), 000/030 VUs, 6 complete and 0 interrupted iterations
+load   [   9% ] 000/030 VUs  02.7s/30s  2.00 iters/s
+
+running (04.0s), 001/030 VUs, 7 complete and 0 interrupted iterations
+load   [  12% ] 001/030 VUs  03.7s/30s  2.00 iters/s
+
+running (05.0s), 001/030 VUs, 9 complete and 0 interrupted iterations
+load   [  16% ] 001/030 VUs  04.7s/30s  2.00 iters/s
+
+running (06.0s), 002/030 VUs, 10 complete and 0 interrupted iterations
+load   [  19% ] 002/030 VUs  05.7s/30s  2.00 iters/s
+
+running (07.0s), 000/030 VUs, 14 complete and 0 interrupted iterations
+load   [  22% ] 000/030 VUs  06.7s/30s  2.00 iters/s
+
+running (08.0s), 000/030 VUs, 16 complete and 0 interrupted iterations
+load   [  26% ] 000/030 VUs  07.7s/30s  2.00 iters/s
+
+running (09.0s), 001/030 VUs, 17 complete and 0 interrupted iterations
+load   [  29% ] 001/030 VUs  08.7s/30s  2.00 iters/s
+
+running (10.0s), 001/030 VUs, 19 complete and 0 interrupted iterations
+load   [  32% ] 001/030 VUs  09.7s/30s  2.00 iters/s
+
+running (11.0s), 002/030 VUs, 20 complete and 0 interrupted iterations
+load   [  36% ] 002/030 VUs  10.7s/30s  2.00 iters/s
+
+running (12.0s), 000/030 VUs, 24 complete and 0 interrupted iterations
+load   [  39% ] 000/030 VUs  11.7s/30s  2.00 iters/s
+
+running (13.0s), 000/030 VUs, 26 complete and 0 interrupted iterations
+load   [  42% ] 000/030 VUs  12.7s/30s  2.00 iters/s
+
+running (14.0s), 000/030 VUs, 28 complete and 0 interrupted iterations
+load   [  46% ] 000/030 VUs  13.7s/30s  2.00 iters/s
+
+running (15.0s), 002/030 VUs, 28 complete and 0 interrupted iterations
+load   [  49% ] 002/030 VUs  14.7s/30s  2.00 iters/s
+
+running (16.0s), 004/030 VUs, 28 complete and 0 interrupted iterations
+load   [  52% ] 004/030 VUs  15.7s/30s  2.00 iters/s
+
+running (17.0s), 002/030 VUs, 32 complete and 0 interrupted iterations
+load   [  56% ] 002/030 VUs  16.7s/30s  2.00 iters/s
+
+running (18.0s), 000/030 VUs, 36 complete and 0 interrupted iterations
+load   [  59% ] 000/030 VUs  17.7s/30s  2.00 iters/s
+
+running (19.0s), 000/030 VUs, 38 complete and 0 interrupted iterations
+load   [  62% ] 000/030 VUs  18.7s/30s  2.00 iters/s
+
+running (20.0s), 000/030 VUs, 40 complete and 0 interrupted iterations
+load   [  66% ] 000/030 VUs  19.7s/30s  2.00 iters/s
+
+running (21.0s), 001/030 VUs, 41 complete and 0 interrupted iterations
+load   [  69% ] 001/030 VUs  20.7s/30s  2.00 iters/s
+
+running (22.0s), 001/030 VUs, 43 complete and 0 interrupted iterations
+load   [  72% ] 001/030 VUs  21.7s/30s  2.00 iters/s
+
+running (23.0s), 001/030 VUs, 45 complete and 0 interrupted iterations
+load   [  76% ] 001/030 VUs  22.7s/30s  2.00 iters/s
+
+running (24.0s), 001/030 VUs, 47 complete and 0 interrupted iterations
+load   [  79% ] 001/030 VUs  23.7s/30s  2.00 iters/s
+
+running (25.0s), 000/030 VUs, 50 complete and 0 interrupted iterations
+load   [  82% ] 000/030 VUs  24.7s/30s  2.00 iters/s
+
+running (26.0s), 000/030 VUs, 52 complete and 0 interrupted iterations
+load   [  86% ] 000/030 VUs  25.7s/30s  2.00 iters/s
+
+running (27.0s), 001/030 VUs, 53 complete and 0 interrupted iterations
+load   [  89% ] 001/030 VUs  26.7s/30s  2.00 iters/s
+
+running (28.0s), 001/030 VUs, 55 complete and 0 interrupted iterations
+load   [  92% ] 001/030 VUs  27.7s/30s  2.00 iters/s
+
+running (29.0s), 001/030 VUs, 57 complete and 0 interrupted iterations
+load   [  96% ] 001/030 VUs  28.7s/30s  2.00 iters/s
+
+running (30.0s), 001/030 VUs, 59 complete and 0 interrupted iterations
+load   [  99% ] 001/030 VUs  29.7s/30s  2.00 iters/s
+
+=== egor_davydov heavy ===
+{
+  "iterations": {
+    "type": "counter",
+    "contains": "default",
+    "values": {
+      "count": 59,
+      "rate": 1.9502557870819486
+    }
+  },
+  "http_reqs": {
+    "type": "counter",
+    "contains": "default",
+    "values": {
+      "rate": 2.0163661527457437,
+      "count": 61
+    }
+  },
+  "unexpected_errors": {
+    "thresholds": {
+      "rate<0.01": {
+        "ok": true
+      }
+    },
+    "type": "rate",
+    "contains": "default",
+    "values": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 59
+    }
+  },
+  "http_req_duration": {
+    "values": {
+      "min": 12.49577,
+      "med": 372.081328,
+      "max": 1863.106169,
+      "p(90)": 793.105412,
+      "p(95)": 897.313757,
+      "avg": 432.6278290163934
+    },
+    "type": "trend",
+    "contains": "time"
+  },
+  "load_requests": {
+    "type": "counter",
+    "contains": "default",
+    "values": {
+      "rate": 1.9502557870819486,
+      "count": 59
+    }
+  },
+  "http_req_duration{expected_response:true}": {
+    "type": "trend",
+    "contains": "time",
+    "values": {
+      "med": 372.081328,
+      "max": 1863.106169,
+      "p(90)": 793.105412,
+      "p(95)": 897.313757,
+      "avg": 432.6278290163934,
+      "min": 12.49577
+    }
+  },
+  "load_http_duration": {
+    "thresholds": {
+      "p(95)<500": {
+        "ok": false
+      }
+    },
+    "type": "trend",
+    "contains": "time",
+    "values": {
+      "avg": 443.0833268474576,
+      "min": 22.327339,
+      "med": 372.110168,
+      "max": 1863.106169,
+      "p(90)": 794.830548,
+      "p(95)": 916.8446047999989
+    }
+  }
+}
+
+running (30.3s), 000/030 VUs, 59 complete and 2 interrupted iterations
+load ✓ [ 100% ] 001/030 VUs  30s  2.00 iters/s
+time="2026-12-16T02:16:00+08:00" level=error msg="thresholds on metrics 'load_http_duration' have been crossed"

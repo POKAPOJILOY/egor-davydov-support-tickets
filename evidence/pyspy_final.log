@@ -1,0 +1,3 @@
+py-spy> Sampling process 50 times a second for 45 seconds. Press Control-C to exit.
+
+py-spy> Wrote flamegraph data to 'evidence/profile_final_baseline.svg'. Samples: 843 Errors: 0

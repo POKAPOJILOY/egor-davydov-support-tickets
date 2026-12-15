@@ -1,0 +1,31 @@
+{
+  "label": "final_optimized_vu1",
+  "profile": "heavy",
+  "code_commit": "87095683e9f87b872a3bfe6e3ef3316769938ca9",
+  "system": {
+    "platform": "Linux-6.18.62-x86_64-with-glibc2.36",
+    "logical_cpu": 2,
+    "memory_bytes": 4132876288
+  },
+  "runs": [
+    {
+      "label": "final_optimized_vu1",
+      "profile": "heavy",
+      "rate_requests_per_second": 1,
+      "duration": "30s",
+      "wall_time_seconds": 30.613256395000008,
+      "exit_code": 99,
+      "measured_at": "2026-12-15T18:10:03.964256+00:00",
+      "code_commit": "87095683e9f87b872a3bfe6e3ef3316769938ca9",
+      "requests": 30,
+      "actual_requests_per_second": 0.990005513714928,
+      "p50_ms": 40.386477,
+      "p95_ms": 795.4297856999998,
+      "max_ms": 968.834553,
+      "unexpected_error_rate": 0,
+      "dropped_iterations": 0,
+      "passed": false
+    }
+  ],
+  "maximum_passing_rate": 0
+}

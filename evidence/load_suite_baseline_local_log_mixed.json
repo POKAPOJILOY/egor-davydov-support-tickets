@@ -1,0 +1,49 @@
+{
+  "label": "baseline_local_log",
+  "profile": "mixed",
+  "code_commit": "87095683e9f87b872a3bfe6e3ef3316769938ca9",
+  "system": {
+    "platform": "Linux-6.18.62-x86_64-with-glibc2.36",
+    "logical_cpu": 2,
+    "memory_bytes": 4132876288
+  },
+  "runs": [
+    {
+      "label": "baseline_local_log",
+      "profile": "mixed",
+      "rate_requests_per_second": 1,
+      "duration": "30s",
+      "wall_time_seconds": 30.614951354999903,
+      "exit_code": 0,
+      "measured_at": "2026-12-15T18:36:09.456156+00:00",
+      "code_commit": "87095683e9f87b872a3bfe6e3ef3316769938ca9",
+      "requests": 30,
+      "actual_requests_per_second": 0.9902616499187804,
+      "p50_ms": 32.2720935,
+      "p95_ms": 339.7891013999985,
+      "max_ms": 600.239725,
+      "unexpected_error_rate": 0,
+      "dropped_iterations": 0,
+      "passed": true
+    },
+    {
+      "label": "baseline_local_log",
+      "profile": "mixed",
+      "rate_requests_per_second": 2,
+      "duration": "30s",
+      "wall_time_seconds": 30.555176359000143,
+      "exit_code": 99,
+      "measured_at": "2026-12-15T18:36:47.076082+00:00",
+      "code_commit": "87095683e9f87b872a3bfe6e3ef3316769938ca9",
+      "requests": 60,
+      "actual_requests_per_second": 1.9817474791544925,
+      "p50_ms": 34.469248,
+      "p95_ms": 605.5245615,
+      "max_ms": 622.796013,
+      "unexpected_error_rate": 0,
+      "dropped_iterations": 0,
+      "passed": false
+    }
+  ],
+  "maximum_passing_rate": 1
+}

@@ -1,24 +1,24 @@
-Sort  (cost=4914.41..4914.44 rows=10 width=60) (actual time=16.846..16.849 rows=10 loops=1)
+Sort  (cost=4918.21..4918.24 rows=10 width=60) (actual time=16.523..16.526 rows=10 loops=1)
   Sort Key: c.id
   Sort Method: quicksort  Memory: 26kB
   Buffers: shared hit=3527
-  ->  HashAggregate  (cost=4914.15..4914.25 rows=10 width=60) (actual time=16.815..16.819 rows=10 loops=1)
+  ->  HashAggregate  (cost=4917.95..4918.05 rows=10 width=60) (actual time=16.501..16.505 rows=10 loops=1)
         Group Key: c.id
         Batches: 1  Memory Usage: 24kB
         Buffers: shared hit=3527
-        ->  Hash Right Join  (cost=1.23..4377.51 rows=26832 width=64) (actual time=0.049..12.608 rows=26903 loops=1)
+        ->  Hash Right Join  (cost=1.23..4378.11 rows=26992 width=64) (actual time=0.026..12.444 rows=26903 loops=1)
               Hash Cond: (t.category_id = c.id)
               Buffers: shared hit=3527
-              ->  Seq Scan on tickets t  (cost=0.00..4276.00 rows=26832 width=24) (actual time=0.005..8.812 rows=26903 loops=1)
+              ->  Seq Scan on tickets t  (cost=0.00..4276.00 rows=26992 width=24) (actual time=0.004..8.810 rows=26903 loops=1)
                     Filter: ((status)::text = ANY ('{new,in_work}'::text[]))
                     Rows Removed by Filter: 33097
                     Buffers: shared hit=3526
-              ->  Hash  (cost=1.10..1.10 rows=10 width=44) (actual time=0.012..0.013 rows=10 loops=1)
+              ->  Hash  (cost=1.10..1.10 rows=10 width=44) (actual time=0.009..0.010 rows=10 loops=1)
                     Buckets: 1024  Batches: 1  Memory Usage: 9kB
                     Buffers: shared hit=1
-                    ->  Seq Scan on categories c  (cost=0.00..1.10 rows=10 width=44) (actual time=0.003..0.004 rows=10 loops=1)
+                    ->  Seq Scan on categories c  (cost=0.00..1.10 rows=10 width=44) (actual time=0.002..0.003 rows=10 loops=1)
                           Buffers: shared hit=1
 Planning:
   Buffers: shared hit=25
-Planning Time: 0.232 ms
-Execution Time: 16.948 ms
+Planning Time: 0.204 ms
+Execution Time: 16.578 ms

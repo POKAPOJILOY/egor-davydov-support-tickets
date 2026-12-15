@@ -1,5 +1,6 @@
 {
   "prefix": "egor_davydov",
+  "database_schema": "egor_davydov",
   "dataset": "work",
   "random_seed": 24022026,
   "base_time": "2026-12-15T00:00:00+00:00",
